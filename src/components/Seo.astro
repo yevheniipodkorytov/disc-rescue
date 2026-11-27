@@ -1,0 +1,33 @@
+---
+import { site } from '../lib/site';
+
+export interface SeoProps {
+  /** Page title. Omit on the home page to use "Site name — tagline". */
+  title?: string;
+  description?: string;
+  /** Path under /public or absolute URL. Falls back to site.ogImage. */
+  image?: string | null;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, image = site.ogImage, noindex = false } =
+  Astro.props as SeoProps;
+
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const imageUrl = image ? new URL(image, Astro.site ?? site.url).href : null;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />

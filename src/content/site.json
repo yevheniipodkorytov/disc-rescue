@@ -1,0 +1,21 @@
+{
+  "name": "Disc Rescue",
+  "tagline": "Free PS4 & PS5 games, rescued and passed on.",
+  "description": "Disc Rescue gives away physical PlayStation games for free in Stockholm. Pick a disc, give it a new home, and help keep physical media alive.",
+  "url": "https://disc-rescue.example.workers.dev",
+  "locale": "en_GB",
+  "ogImage": null,
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Games", "href": "/games/" },
+    { "label": "Donate a disc", "href": "/donate/" }
+  ],
+  "contact": {
+    "email": "hello@example.com",
+    "phone": null,
+    "city": "Stockholm"
+  },
+  "footerLinks": [
+    { "label": "Privacy", "href": "/privacy/" }
+  ]
+}

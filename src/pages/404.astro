@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <PageIntro title="This disc is scratched." lead="We couldn't find that page.">
+    <a href="/" class="mt-8 inline-block rounded-button bg-accent px-6 py-3 font-semibold text-accent-contrast hover:brightness-110">
+      Back to home
+    </a>
+  </PageIntro>
+</BaseLayout>
