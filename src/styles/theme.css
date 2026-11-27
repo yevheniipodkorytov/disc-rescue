@@ -1,0 +1,32 @@
+/*
+ * Site theme tokens.
+ * This is the ONLY file that should change between client sites for look & feel.
+ * Declared in Tailwind's @theme, so each token becomes both a CSS variable
+ * (var(--color-accent)) and a utility (bg-accent, text-muted, rounded-card, font-display…).
+ */
+@theme {
+  /* Colors */
+  --color-bg: #0f1115;
+  --color-surface: #181b22;
+  --color-surface-2: #222631;
+  --color-text: #eef0f4;
+  --color-muted: #a3a9b7;
+  --color-border: #2e3340;
+  --color-accent: #ffb547;
+  --color-accent-contrast: #1a1205;
+
+  /* Typography */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-sans);
+
+  /* Shape */
+  --radius-card: 1rem;
+  --radius-button: 999px;
+}
+
+/* Non-utility tokens */
+:root {
+  /* Layout */
+  --container-max: 72rem;
+  --section-space: clamp(3rem, 8vw, 6rem);
+}
