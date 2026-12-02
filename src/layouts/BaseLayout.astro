@@ -4,18 +4,19 @@ import Seo, { type SeoProps } from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BasketLink from '../components/BasketLink.astro';
-import { site } from '../lib/site';
+import { config, lang } from '../config';
+import { clientUi, ui } from '../lib/ui';
 
 type Props = SeoProps;
 
 const seo = Astro.props;
 ---
 
-<html lang={site.locale.split('_')[0]}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f1115" />
+    <meta name="theme-color" content={config.themeColor} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Seo {...seo} />
   </head>
@@ -24,7 +25,7 @@ const seo = Astro.props;
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-button focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-contrast"
     >
-      Skip to content
+      {ui.accessibility.skipToContent}
     </a>
     <Header>
       <BasketLink slot="actions" />
@@ -33,5 +34,6 @@ const seo = Astro.props;
       <slot />
     </main>
     <Footer />
+    <script type="application/json" id="ui-texts" set:html={JSON.stringify(clientUi).replace(/</g, '\\u003c')} />
   </body>
 </html>

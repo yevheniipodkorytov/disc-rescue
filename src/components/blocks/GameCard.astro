@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
-import { statusLabel, type Game } from '../../lib/games';
+import type { Game } from '../../lib/games';
+import { ui } from '../../lib/ui';
 import DiscArt from '../ui/DiscArt.astro';
 
 interface Props {
@@ -42,7 +43,7 @@ const available = status === 'available';
     {
       !available && (
         <span class="absolute top-3 right-3 rounded-button bg-accent px-3 py-1 text-xs font-bold text-accent-contrast">
-          {statusLabel[status]}
+          {status === 'reserved' ? ui.games.statusReserved : ui.games.statusGiven}
         </span>
       )
     }
@@ -71,11 +72,11 @@ const available = status === 'available';
             data-state="idle"
             class="flex min-h-11 w-full items-center justify-center rounded-button bg-accent px-4 py-2 font-semibold text-accent-contrast transition hover:brightness-110 data-[state=picked]:bg-text data-[state=picked]:text-bg data-[state=swap]:border data-[state=swap]:border-border data-[state=swap]:bg-transparent data-[state=swap]:text-text"
           >
-            <span data-pick-label>Pick this game</span>
+            <span data-pick-label>{ui.games.pick}</span>
           </a>
         ) : (
           <p class="text-center text-sm text-muted">
-            {status === 'reserved' ? 'Someone is picking this one up.' : 'Already found a new home.'}
+            {status === 'reserved' ? ui.games.reservedNote : ui.games.givenNote}
           </p>
         )
       }
@@ -85,6 +86,9 @@ const available = status === 'available';
 
 <script>
   import { BASKET_EVENT, getPicked, setPicked, type Picked } from '../../lib/basket';
+  import { fill, readClientUi } from '../../lib/client-ui';
+
+  const t = readClientUi().games;
 
   const buttons = () => document.querySelectorAll<HTMLAnchorElement>('[data-pick]');
 
@@ -94,7 +98,7 @@ const available = status === 'available';
       btn.dataset.state = isPicked ? 'picked' : pick ? 'swap' : 'idle';
       const label = btn.querySelector('[data-pick-label]');
       if (label) {
-        label.textContent = isPicked ? 'In your basket. Continue →' : pick ? 'Swap for this game' : 'Pick this game';
+        label.textContent = isPicked ? t.picked : pick ? t.swap : t.pick;
       }
     }
   }
@@ -116,7 +120,7 @@ const available = status === 'available';
     const link = document.createElement('a');
     link.href = '/request/';
     link.className = 'mt-2 inline-block font-semibold text-accent underline underline-offset-4';
-    link.textContent = 'Continue to request →';
+    link.textContent = t.continue;
     el.append(text, link);
     el.hidden = false;
     clearTimeout(toastTimer);
@@ -136,9 +140,7 @@ const available = status === 'available';
     };
     setPicked(pick);
     toast(
-      current
-        ? `Swapped ${current.title} for ${pick.title}. One game at a time.`
-        : `${pick.title} is in your basket. One game at a time.`,
+      current ? fill(t.swapped, { old: current.title, new: pick.title }) : fill(t.added, { title: pick.title }),
     );
   });
 

@@ -1,14 +1,14 @@
 ---
+/** "Page not found": content comes from src/content/pages/404.yaml. */
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Intro from '../components/blocks/Intro.astro';
-import Button from '../components/ui/Button.astro';
+import Sections from '../components/blocks/Sections.astro';
+
+const page = await getEntry('pages', '404');
+if (!page) throw new Error('Missing src/content/pages/404.yaml');
+const { title, description, sections } = page.data;
 ---
 
-<BaseLayout title="Page not found" noindex>
-  <Intro heading="This disc is scratched." lead="We couldn't find that page.">
-    <div class="mt-8 mb-16 flex flex-wrap gap-3">
-      <Button href="/">Back to home</Button>
-      <Button href="/games/" variant="secondary">Browse games</Button>
-    </div>
-  </Intro>
+<BaseLayout title={title} description={description} noindex>
+  <Sections sections={sections} />
 </BaseLayout>

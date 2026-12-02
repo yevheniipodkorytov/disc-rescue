@@ -1,6 +1,7 @@
 ---
 import type { SectionOf } from '../../content/sections';
 import { getGames } from '../../lib/games';
+import { ui } from '../../lib/ui';
 import GameCard from './GameCard.astro';
 
 type Props = SectionOf<'catalog'>;
@@ -9,7 +10,7 @@ const { emptyText } = Astro.props;
 const games = await getGames();
 const platforms = [...new Set(games.map((g) => g.data.platform))].sort();
 const filters = [
-  { value: 'all', label: 'All' },
+  { value: 'all', label: ui.games.filterAll },
   ...platforms.map((p) => ({ value: p, label: p })),
 ];
 ---
@@ -23,7 +24,7 @@ const filters = [
         <>
           {platforms.length > 1 && (
             <fieldset class="mb-8 flex flex-wrap gap-2">
-              <legend class="sr-only">Filter by platform</legend>
+              <legend class="sr-only">{ui.games.filterLegend}</legend>
               {filters.map((f, i) => (
                 <label class="cursor-pointer rounded-button border border-border px-4 py-2 text-sm font-semibold text-muted transition hover:text-text has-checked:border-accent has-checked:bg-accent has-checked:text-accent-contrast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
                   <input

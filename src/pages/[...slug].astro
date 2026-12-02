@@ -6,10 +6,12 @@ import Sections from '../components/blocks/Sections.astro';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
-  return pages.map((page) => ({
-    params: { slug: page.id === 'home' ? undefined : page.id },
-    props: { page },
-  }));
+  return pages
+    .filter((page) => page.id !== '404')
+    .map((page) => ({
+      params: { slug: page.id === 'home' ? undefined : page.id },
+      props: { page },
+    }));
 }
 
 interface Props {

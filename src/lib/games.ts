@@ -17,9 +17,3 @@ export async function getGames(): Promise<Game[]> {
 export async function getAvailableGames(): Promise<Game[]> {
   return (await getGames()).filter((g) => g.data.status === 'available');
 }
-
-export const statusLabel = {
-  available: 'Available',
-  reserved: 'Reserved',
-  given: 'Rescued',
-} as const;

@@ -6,6 +6,7 @@
  */
 import { z } from 'astro/zod';
 import type { SchemaContext } from 'astro:content';
+import { optional, optionalText } from '../lib/schema';
 
 const action = z.object({
   label: z.string().min(1),
@@ -24,9 +25,9 @@ const field = z.object({
   /** `game` renders a dropdown of available games (Disc Rescue specific). */
   type: z.enum(['text', 'email', 'tel', 'textarea', 'game']).default('text'),
   required: z.boolean().default(false),
-  autocomplete: z.string().optional(),
-  placeholder: z.string().optional(),
-  hint: z.string().optional(),
+  autocomplete: optionalText(),
+  placeholder: optionalText(),
+  hint: optionalText(),
 });
 
 export const makeSectionSchema = (image: SchemaContext['image']) =>
@@ -34,22 +35,23 @@ export const makeSectionSchema = (image: SchemaContext['image']) =>
     /** Big opening section with the page's h1. */
     z.object({
       type: z.literal('hero'),
-      eyebrow: z.string().optional(),
+      eyebrow: optionalText(),
       heading: z.string().min(1),
-      lead: z.string().optional(),
+      lead: optionalText(),
       actions: z.array(action).default([]),
-      image: z.object({ src: image(), alt: z.string() }).optional(),
+      image: optional(z.object({ src: image(), alt: z.string() })),
     }),
-    /** Simple page title + intro line, for inner pages (h1). */
+    /** Simple page title + intro line, for inner pages (h1). Optional buttons. */
     z.object({
       type: z.literal('intro'),
       heading: z.string().min(1),
-      lead: z.string().optional(),
+      lead: optionalText(),
+      actions: z.array(action).default([]),
     }),
     /** Text section: a story, "about", rules. Optional highlight cards. */
     z.object({
       type: z.literal('prose'),
-      eyebrow: z.string().optional(),
+      eyebrow: optionalText(),
       heading: z.string().min(1),
       paragraphs: z.array(z.string().min(1)).default([]),
       highlights: z.array(item).default([]),
@@ -59,16 +61,16 @@ export const makeSectionSchema = (image: SchemaContext['image']) =>
     z.object({
       type: z.literal('steps'),
       heading: z.string().min(1),
-      lead: z.string().optional(),
+      lead: optionalText(),
       items: z.array(item).min(1),
     }),
     /** A few newest available games, with a link to the catalog. */
     z.object({
       type: z.literal('gamesPreview'),
       heading: z.string().min(1),
-      lead: z.string().optional(),
+      lead: optionalText(),
       limit: z.number().int().positive().default(3),
-      action: action.optional(),
+      action: optional(action),
     }),
     /** Full game catalog with platform filter. */
     z.object({
@@ -79,22 +81,20 @@ export const makeSectionSchema = (image: SchemaContext['image']) =>
     z.object({
       type: z.literal('cta'),
       heading: z.string().min(1),
-      text: z.string().optional(),
+      text: optionalText(),
       actions: z.array(action).min(1),
     }),
-    /** Contact-style form. `endpoint: null` = not connected yet (shows a notice instead of sending). */
+    /** Contact-style form. empty `endpoint` = not connected yet (shows a notice instead of sending). */
     z.object({
       type: z.literal('form'),
       formId: z.string().min(1),
-      heading: z.string().optional(),
-      lead: z.string().optional(),
-      endpoint: z.string().nullable().default(null),
+      heading: optionalText(),
+      lead: optionalText(),
+      endpoint: optionalText(),
       fields: z.array(field).min(1),
       submitLabel: z.string().default('Send'),
       successMessage: z.string().default("Thanks! I'll get back to you soon."),
-      consent: z
-        .object({ text: z.string(), linkLabel: z.string(), href: z.string() })
-        .optional(),
+      consent: optional(z.object({ text: z.string(), linkLabel: z.string(), href: z.string() })),
     }),
   ]);
 

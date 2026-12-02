@@ -1,12 +1,24 @@
 ---
 import type { SectionOf } from '../../content/sections';
+import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-type Props = Omit<SectionOf<'intro'>, 'type'>;
-const { heading, lead } = Astro.props;
+type Props = SectionOf<'intro'>;
+const { heading, lead, actions = [] } = Astro.props;
 ---
 
 <section class="container-site pt-12 pb-4 sm:pt-16">
   <SectionHeading as="h1" heading={heading} lead={lead} />
+  {
+    actions.length > 0 && (
+      <div class="mt-8 mb-12 flex flex-wrap gap-3">
+        {actions.map((a) => (
+          <Button href={a.href} variant={a.variant}>
+            {a.label}
+          </Button>
+        ))}
+      </div>
+    )
+  }
   <slot />
 </section>

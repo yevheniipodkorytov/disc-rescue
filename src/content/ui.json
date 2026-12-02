@@ -1,0 +1,32 @@
+{
+  "accessibility": {
+    "skipToContent": "Skip to content",
+    "menu": "Menu",
+    "mainNav": "Main",
+    "footerNav": "Footer"
+  },
+  "forms": {
+    "optional": "(optional)",
+    "sending": "Sending…",
+    "error": "Sorry, something went wrong. Please try again, or contact me by email.",
+    "notConnected": "Thanks! This form isn't connected yet, so nothing was sent. For now, please email {email} with the same details."
+  },
+  "games": {
+    "pick": "Pick this game",
+    "swap": "Swap for this game",
+    "picked": "In your basket. Continue →",
+    "continue": "Continue to request →",
+    "added": "{title} is in your basket. One game at a time.",
+    "swapped": "Swapped {old} for {new}. One game at a time.",
+    "statusReserved": "Reserved",
+    "statusGiven": "Rescued",
+    "reservedNote": "Someone is picking this one up.",
+    "givenNote": "Already found a new home.",
+    "filterLegend": "Filter by platform",
+    "filterAll": "All",
+    "choosePlaceholder": "Choose a game…",
+    "basket": "Your pick",
+    "basketEmpty": "Your pick: none yet",
+    "basketFilled": "Your pick: {title} ({platform})"
+  }
+}

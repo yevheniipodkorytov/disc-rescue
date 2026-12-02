@@ -1,4 +1,5 @@
 ---
+import { config } from '../config';
 import { site } from '../lib/site';
 
 export interface SeoProps {
@@ -14,8 +15,8 @@ const { title, description = site.description, image = site.ogImage, noindex = f
   Astro.props as SeoProps;
 
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.tagline}`;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
-const imageUrl = image ? new URL(image, Astro.site ?? site.url).href : null;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? config.url).href;
+const imageUrl = image ? new URL(image, Astro.site ?? config.url).href : null;
 ---
 
 <title>{fullTitle}</title>
@@ -25,7 +26,7 @@ const imageUrl = image ? new URL(image, Astro.site ?? site.url).href : null;
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={site.name} />
-<meta property="og:locale" content={site.locale} />
+<meta property="og:locale" content={config.locale} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

@@ -1,33 +1,33 @@
 /**
- * Site-wide settings (name, SEO defaults, nav, contact).
+ * Site-wide settings the client can edit: name, logo, SEO defaults, menu, contact.
  * Content lives in src/content/site.json; this file validates it at build time,
- * so a typo in the JSON fails the build instead of shipping a broken site.
+ * so a broken value fails the build instead of shipping a broken site.
  */
 import { z } from 'astro/zod';
 import raw from '../content/site.json';
+import { optional, optionalText } from './schema';
 
 const link = z.object({
-  label: z.string().min(1),
-  href: z.string().min(1),
+  label: z.string().trim().min(1),
+  href: z.string().trim().min(1),
 });
 
 export const siteSchema = z.object({
-  name: z.string().min(1),
-  tagline: z.string().min(1),
+  name: z.string().trim().min(1),
+  tagline: z.string().trim().min(1),
   /** Default meta description, used when a page doesn't set its own. */
-  description: z.string().min(1).max(200),
-  /** Production URL, used for canonical links and Open Graph. */
-  url: z.url(),
-  locale: z.string().default('en_GB'),
-  /** Default social share image, path under /public (e.g. "/og.png"). */
-  ogImage: z.string().nullable().default(null),
+  description: z.string().trim().min(1).max(200),
+  /** Logo file under /public, e.g. "/uploads/logo.svg". Empty = show the name only. */
+  logo: optionalText(),
+  /** Default social share image under /public, e.g. "/uploads/share.jpg". */
+  ogImage: optionalText(),
   nav: z.array(link).min(1),
   contact: z.object({
     email: z.email(),
-    phone: z.string().nullable().default(null),
-    city: z.string().nullable().default(null),
+    phone: optionalText(),
+    city: optionalText(),
   }),
-  footerLinks: z.array(link).default([]),
+  footerLinks: optional(z.array(link)).transform((v) => v ?? []),
 });
 
 export type Site = z.infer<typeof siteSchema>;

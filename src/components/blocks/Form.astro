@@ -2,6 +2,8 @@
 import type { FormField, SectionOf } from '../../content/sections';
 import { getAvailableGames } from '../../lib/games';
 import { site } from '../../lib/site';
+import { fill } from '../../lib/schema';
+import { ui } from '../../lib/ui';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 type Props = SectionOf<'form'>;
@@ -13,7 +15,7 @@ const games = needsGames ? await getAvailableGames() : [];
 const inputClass =
   'mt-2 block w-full rounded-card border border-border bg-bg px-4 py-3 text-text placeholder:text-muted/70 focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent';
 const fieldId = (f: FormField) => `${formId}-${f.name}`;
-const notConnected = `Thanks! This form isn't connected yet, so nothing was sent. For now, please email ${site.contact.email} with the same details.`;
+const notConnected = fill(ui.forms.notConnected, { email: site.contact.email });
 ---
 
 <section class="section pt-8">
@@ -42,7 +44,7 @@ const notConnected = `Thanks! This form isn't connected yet, so nothing was sent
                   *
                 </span>
               ) : (
-                <span class="text-sm font-normal text-muted"> (optional)</span>
+                <span class="text-sm font-normal text-muted"> {ui.forms.optional}</span>
               )}
             </label>
             {f.hint && (
@@ -70,7 +72,7 @@ const notConnected = `Thanks! This form isn't connected yet, so nothing was sent
                 aria-describedby={f.hint ? `${fieldId(f)}-hint` : undefined}
                 class={inputClass}
               >
-                <option value="">Choose a game…</option>
+                <option value="">{ui.games.choosePlaceholder}</option>
                 {games.map((g) => (
                   <option value={g.id} data-title={g.data.title} data-platform={g.data.platform}>
                     {g.data.title} ({g.data.platform})
@@ -121,6 +123,9 @@ const notConnected = `Thanks! This form isn't connected yet, so nothing was sent
 
 <script>
   import { getPicked, setPicked } from '../../lib/basket';
+  import { readClientUi } from '../../lib/client-ui';
+
+  const t = readClientUi().forms;
 
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-site-form]')) {
     const status = form.querySelector<HTMLElement>('[data-form-status]')!;
@@ -152,15 +157,15 @@ const notConnected = `Thanks! This form isn't connected yet, so nothing was sent
 
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (button) button.disabled = true;
-      status.textContent = 'Sending…';
+      status.textContent = t.sending;
       try {
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form) });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         if (select) setPicked(null);
-        status.textContent = form.dataset.success ?? 'Thanks!';
+        status.textContent = form.dataset.success ?? '';
       } catch {
-        status.textContent = 'Sorry, something went wrong. Please try again, or contact me by email.';
+        status.textContent = t.error;
       } finally {
         if (button) button.disabled = false;
       }

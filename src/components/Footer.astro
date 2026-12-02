@@ -1,5 +1,6 @@
 ---
 import { site, telHref } from '../lib/site';
+import { ui } from '../lib/ui';
 
 const year = new Date().getFullYear();
 ---
@@ -11,7 +12,7 @@ const year = new Date().getFullYear();
       <p class="mt-2 text-sm text-muted">{site.tagline}</p>
     </div>
 
-    <nav aria-label="Footer">
+    <nav aria-label={ui.accessibility.footerNav}>
       <ul class="space-y-2 text-sm">
         {
           [...site.nav, ...site.footerLinks].map((item) => (
