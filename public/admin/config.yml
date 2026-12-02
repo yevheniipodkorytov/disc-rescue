@@ -1,0 +1,387 @@
+# Sveltia CMS configuration: what the client can edit at /admin.
+# Rule of thumb: the client edits TEXT and IMAGES. Structure (which blocks a page has,
+# links, form fields) is locked, so nothing they do can break the layout.
+# Docs: https://sveltiacms.app/en/docs
+
+backend:
+  name: github
+  repo: yevheniipodkorytov/disc-rescue
+  branch: main
+  # Username/password login through Sveltia CMS Additions (runs in the site owner's Cloudflare).
+  auth_type: additions
+  base_url: https://REPLACE-WITH-ADDITIONS-WORKER.workers.dev
+
+site_url: https://disc-rescue.example.workers.dev
+
+# Uploads for site-wide images (logo, share image). Game photos live next to each game.
+media_folder: public/uploads
+public_folder: /uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+  all:
+    # Resize and convert photos in the browser before upload (phone photos are huge).
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2000
+        height: 2000
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  # ───────────────────────── Games (add / edit / delete) ─────────────────────────
+  - name: games
+    label: Games
+    label_singular: Game
+    description: Every disc on the shelf. Add a game, change its status when it's picked up, or delete it.
+    folder: src/content/games
+    path: '{{slug}}/index'
+    extension: md
+    format: yaml-frontmatter
+    media_folder: ''
+    public_folder: ''
+    create: true
+    delete: true
+    slug: '{{title}}'
+    summary: '{{title}} ({{platform}}) · {{status}}'
+    sortable_fields: [title, added, platform, status]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: platform
+        label: Platform
+        widget: select
+        options: [PS4, PS5]
+      - name: condition
+        label: Condition
+        widget: select
+        options: [Like new, Good, Well loved]
+      - name: status
+        label: Status
+        widget: select
+        default: available
+        options:
+          - { label: Available, value: available }
+          - { label: Reserved (someone is picking it up), value: reserved }
+          - { label: Given away, value: given }
+      - name: pegi
+        label: Age rating (PEGI)
+        widget: select
+        required: false
+        options: ['3', '7', '12', '16', '18']
+      - { name: genre, label: Genre, widget: string, required: false }
+      - name: photos
+        label: Photos
+        label_singular: Photo
+        hint: The first photo is shown on the card.
+        widget: list
+        required: false
+        fields:
+          - { name: src, label: Photo, widget: image }
+          - { name: alt, label: Short description of the photo (for blind visitors), widget: string, required: false }
+      - name: added
+        label: Date added
+        widget: datetime
+        time_format: false
+        date_format: YYYY-MM-DD
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      - { name: body, label: Description, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+
+  # ───────────────────────── Pages (fixed: edit texts only) ─────────────────────────
+  - name: pages
+    label: Pages
+    description: The texts on each page. The layout is fixed; change the words, not the structure.
+    create: false
+    delete: false
+    format: yaml
+    media_folder: src/assets/uploads
+    public_folder: ../../assets/uploads
+    files:
+      - name: home
+        label: Home page
+        file: src/content/pages/home.yaml
+        fields:
+          - &seo
+            name: seo
+            label: Search engines (Google)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title, widget: string, required: false, hint: Leave empty on the home page. }
+              - { name: description, label: Description, widget: text, required: false, hint: About 150 characters. Shown under the title in Google. }
+          - name: hero
+            label: Top section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small line above the heading, widget: string, required: false }
+              - { name: heading, label: Heading, widget: string }
+              - { name: lead, label: Intro text, widget: text, required: false }
+              - &actions
+                name: actions
+                label: Buttons
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                summary: '{{label}}'
+                fields:
+                  - { name: label, label: Button text, widget: string }
+                  - { name: href, label: Link, widget: string, readonly: true }
+                  - { name: variant, label: Style, widget: hidden }
+              - name: image
+                label: Image
+                widget: object
+                required: false
+                hint: Optional. Without an image, the disc illustration is shown.
+                fields:
+                  - { name: src, label: Image, widget: image }
+                  - { name: alt, label: Short description of the image, widget: string, required: false }
+          - name: story
+            label: '"Why" section'
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small line above the heading, widget: string, required: false }
+              - { name: heading, label: Heading, widget: string }
+              - &paragraphs { name: paragraphs, label: Paragraphs, label_singular: Paragraph, widget: list, field: { name: text, label: Paragraph, widget: text } }
+              - &highlights
+                name: highlights
+                label: Highlight cards
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                summary: '{{title}}'
+                fields: [{ name: title, label: Title, widget: string }, { name: text, label: Text, widget: string }]
+          - name: steps
+            label: '"How it works" section'
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: lead, label: Intro text, widget: text, required: false }
+              - name: items
+                label: Steps
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                summary: '{{title}}'
+                fields: [{ name: title, label: Title, widget: string }, { name: text, label: Text, widget: string }]
+          - name: gamesPreview
+            label: '"Newest games" section'
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: lead, label: Intro text, widget: text, required: false }
+              - { name: limit, label: How many games to show, widget: number, value_type: int, min: 1, max: 9 }
+              - name: action
+                label: Button
+                widget: object
+                fields:
+                  - { name: label, label: Button text, widget: string }
+                  - { name: href, label: Link, widget: string, readonly: true }
+                  - { name: variant, label: Style, widget: hidden }
+          - name: cta
+            label: Bottom banner
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text, required: false }
+              - *actions
+
+      - name: games
+        label: Games page
+        file: src/content/pages/games.yaml
+        fields:
+          - *seo
+          - &intro
+            name: intro
+            label: Page heading
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: lead, label: Intro text, widget: text, required: false }
+          - name: catalog
+            label: Game list
+            widget: object
+            fields:
+              - { name: emptyText, label: Text when there are no games, widget: string }
+
+      - name: request
+        label: Request page (your pick)
+        file: src/content/pages/request.yaml
+        fields:
+          - *seo
+          - *intro
+          - &form
+            name: form
+            label: Form
+            widget: object
+            fields:
+              - { name: formId, widget: hidden }
+              - { name: endpoint, widget: hidden, required: false }
+              - { name: heading, label: Heading, widget: string, required: false }
+              - { name: lead, label: Intro text, widget: text, required: false }
+              - name: fields
+                label: Form fields
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                summary: '{{label}}'
+                fields:
+                  - { name: name, widget: hidden }
+                  - { name: type, widget: hidden }
+                  - { name: required, widget: hidden }
+                  - { name: autocomplete, widget: hidden, required: false }
+                  - { name: label, label: Label, widget: string }
+                  - { name: placeholder, label: Example text inside the field, widget: string, required: false }
+                  - { name: hint, label: Help text under the label, widget: string, required: false }
+              - { name: submitLabel, label: Send button text, widget: string }
+              - { name: successMessage, label: Message after sending, widget: text }
+              - name: consent
+                label: Consent checkbox
+                widget: object
+                fields:
+                  - { name: text, label: Text, widget: string }
+                  - { name: linkLabel, label: Link text, widget: string }
+                  - { name: href, label: Link, widget: string, readonly: true }
+
+      - name: donate
+        label: Donate page
+        file: src/content/pages/donate.yaml
+        fields:
+          - *seo
+          - *intro
+          - name: info
+            label: '"What I''m looking for" section'
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - *paragraphs
+              - *highlights
+          - *form
+
+      - name: privacy
+        label: Privacy page
+        file: src/content/pages/privacy.yaml
+        fields:
+          - *seo
+          - *intro
+          - name: sections
+            label: Sections
+            label_singular: Section
+            widget: list
+            summary: '{{heading}}'
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - *paragraphs
+
+      - name: notFound
+        label: '"Page not found" page'
+        file: src/content/pages/404.yaml
+        fields:
+          - *seo
+          - name: intro
+            label: Page heading
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: lead, label: Intro text, widget: text, required: false }
+              - *actions
+
+  # ───────────────────────── Settings ─────────────────────────
+  - name: settings
+    label: Settings
+    description: Site name, logo, menu, contact details and small interface texts.
+    create: false
+    delete: false
+    format: json
+    files:
+      - name: site
+        label: Site & contact
+        file: src/content/site.json
+        fields:
+          - { name: name, label: Site name, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: description, label: Description for Google, widget: text, hint: About 150 characters. Used on pages without their own description. }
+          - { name: logo, label: Logo, widget: image, required: false, hint: SVG or PNG. Leave empty to show the site name only. }
+          - { name: ogImage, label: Image when shared on social media, widget: image, required: false, hint: 1200 × 630 pixels works best. }
+          - &links
+            name: nav
+            label: Menu
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: '{{label}}'
+            fields:
+              - { name: label, label: Menu text, widget: string }
+              - { name: href, label: Link, widget: string, readonly: true }
+          - name: contact
+            label: Contact details
+            widget: object
+            fields:
+              - { name: email, label: Email, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Must be a valid email address'] }
+              - { name: phone, label: Phone, widget: string, required: false }
+              - { name: city, label: City, widget: string, required: false }
+          - name: footerLinks
+            label: Footer links
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: '{{label}}'
+            fields:
+              - { name: label, label: Link text, widget: string }
+              - { name: href, label: Link, widget: string, readonly: true }
+
+      - name: ui
+        label: Buttons & small texts
+        file: src/content/ui.json
+        fields:
+          - name: games
+            label: Games and basket
+            widget: object
+            fields:
+              - { name: pick, label: '"Pick" button', widget: string }
+              - { name: swap, label: '"Swap" button', widget: string }
+              - { name: picked, label: Button when a game is in the basket, widget: string }
+              - { name: continue, label: '"Continue" link', widget: string }
+              - { name: added, label: Message after picking, widget: string, hint: '{title} is replaced with the game name.' }
+              - { name: swapped, label: Message after swapping, widget: string, hint: '{old} and {new} are replaced with game names.' }
+              - { name: statusReserved, label: Label for reserved games, widget: string }
+              - { name: statusGiven, label: Label for given-away games, widget: string }
+              - { name: reservedNote, label: Note on reserved games, widget: string }
+              - { name: givenNote, label: Note on given-away games, widget: string }
+              - { name: filterLegend, label: Filter label (for screen readers), widget: string }
+              - { name: filterAll, label: '"All" filter button', widget: string }
+              - { name: choosePlaceholder, label: Empty game dropdown text, widget: string }
+              - { name: basket, label: Basket button, widget: string }
+              - { name: basketEmpty, label: Basket (screen readers, empty), widget: string }
+              - { name: basketFilled, label: Basket (screen readers, with a game), widget: string, hint: '{title} and {platform} are filled in.' }
+          - name: forms
+            label: Forms
+            widget: object
+            fields:
+              - { name: optional, label: Marker for optional fields, widget: string }
+              - { name: sending, label: While sending, widget: string }
+              - { name: error, label: Error message, widget: text }
+              - { name: notConnected, label: Message while forms are not connected, widget: text, hint: '{email} is replaced with your email.' }
+          - name: accessibility
+            label: Screen reader texts
+            widget: object
+            collapsed: true
+            fields:
+              - { name: skipToContent, label: '"Skip to content" link', widget: string }
+              - { name: menu, label: Menu button, widget: string }
+              - { name: mainNav, label: Main menu name, widget: string }
+              - { name: footerNav, label: Footer menu name, widget: string }
