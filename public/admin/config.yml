@@ -21,6 +21,8 @@ media_libraries:
   default:
     config:
       max_file_size: 15000000
+      # "Diablo 2.JPG" -> "diablo-2.jpg": no spaces or odd characters in file names.
+      slugify_filename: true
   all:
     # Resize and convert photos in the browser before upload (phone photos are huge).
     transformations:

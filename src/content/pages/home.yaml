@@ -1,7 +1,5 @@
 seo:
-  title: ""
   description: Free PS4 and PS5 game discs in Stockholm. Pick one game, give it a new home, and help keep physical media alive.
-
 hero:
   eyebrow: Free PS4 & PS5 games · Stockholm
   heading: Physical games deserve a second life.
@@ -12,7 +10,6 @@ hero:
     - label: Donate a disc
       href: /donate/
       variant: secondary
-
 story:
   eyebrow: Why I'm doing this
   heading: Digital-only is coming. I'm not ready to let go.
@@ -27,7 +24,6 @@ story:
       text: One disc per person, so there's enough for everyone.
     - title: Pass it on
       text: Done playing? Give it to a friend, or bring it back.
-
 steps:
   heading: How it works
   items:
@@ -39,7 +35,6 @@ steps:
       text: I'll get in touch to agree on a pickup in Stockholm.
     - title: Play & pass it on
       text: Enjoy it. When you're done, give it a new home again.
-
 gamesPreview:
   heading: Fresh on the shelf
   lead: The newest discs looking for a new player.
@@ -48,7 +43,6 @@ gamesPreview:
     label: See all games
     href: /games/
     variant: secondary
-
 cta:
   heading: Have discs you don't play anymore?
   text: Donate them to Disc Rescue and I'll find them a new player.
