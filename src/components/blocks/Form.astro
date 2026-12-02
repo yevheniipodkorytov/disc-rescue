@@ -1,12 +1,12 @@
 ---
-import type { FormField, SectionOf } from '../../content/sections';
+import type { Form, FormField } from '../../content/schemas';
 import { getAvailableGames } from '../../lib/games';
 import { site } from '../../lib/site';
 import { fill } from '../../lib/schema';
 import { ui } from '../../lib/ui';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-type Props = SectionOf<'form'>;
+type Props = Form;
 const { formId, heading, lead, endpoint, fields, submitLabel, successMessage, consent } = Astro.props;
 
 const needsGames = fields.some((f) => f.type === 'game');

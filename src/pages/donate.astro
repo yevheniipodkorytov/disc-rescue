@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Form from '../components/blocks/Form.astro';
+import Intro from '../components/blocks/Intro.astro';
+import Prose from '../components/blocks/Prose.astro';
+import { getPage } from '../lib/pages';
+
+const { seo, intro, info, form } = await getPage('donate');
+---
+
+<BaseLayout {...seo}>
+  <Intro {...intro} />
+  <Prose {...info} />
+  <Form {...form} />
+</BaseLayout>

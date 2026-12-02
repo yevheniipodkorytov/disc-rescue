@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cta from '../components/blocks/Cta.astro';
+import GamesPreview from '../components/blocks/GamesPreview.astro';
+import Hero from '../components/blocks/Hero.astro';
+import Prose from '../components/blocks/Prose.astro';
+import Steps from '../components/blocks/Steps.astro';
+import { getPage } from '../lib/pages';
+
+const { seo, hero, story, steps, gamesPreview, cta } = await getPage('home');
+---
+
+<BaseLayout {...seo}>
+  <Hero {...hero} />
+  <Prose {...story} tone="surface" />
+  <Steps {...steps} />
+  <GamesPreview {...gamesPreview} />
+  <Cta {...cta} />
+</BaseLayout>

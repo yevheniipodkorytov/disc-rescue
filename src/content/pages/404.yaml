@@ -1,11 +1,12 @@
-title: Page not found
-sections:
-  - type: intro
-    heading: This disc is scratched.
-    lead: We couldn't find that page.
-    actions:
-      - label: Back to home
-        href: /
-      - label: Browse games
-        href: /games/
-        variant: secondary
+seo:
+  title: Page not found
+
+intro:
+  heading: This disc is scratched.
+  lead: We couldn't find that page.
+  actions:
+    - label: Back to home
+      href: /
+    - label: Browse games
+      href: /games/
+      variant: secondary

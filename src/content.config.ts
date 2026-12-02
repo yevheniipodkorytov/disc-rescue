@@ -1,45 +1,88 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { makeSectionSchema } from './content/sections';
+import {
+  catalogSchema,
+  ctaSchema,
+  formSchema,
+  gamesPreviewSchema,
+  heroSchema,
+  introSchema,
+  proseSchema,
+  seoSchema,
+  stepsSchema,
+} from './content/schemas';
 import { optional, optionalText } from './lib/schema';
 
 /**
- * Site pages: one YAML file per page. `home.yaml` is "/", `donate.yaml` is "/donate/",
- * `404.yaml` is the "page not found" page.
+ * One collection per page, each loading a single YAML file from src/content/pages/.
+ * Every page has a fixed shape: the client edits what's inside, not the structure.
  */
-const pages = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './src/content/pages' }),
-  schema: ({ image }) =>
-    z.object({
-      /** SEO/page title. Leave out on the home page. */
-      title: optionalText(),
-      description: optional(z.string().trim().max(200)),
-      noindex: z.boolean().default(false),
-      sections: z.array(makeSectionSchema(image)).min(1),
-    }),
-});
+const page = <T extends z.ZodRawShape>(file: string, shape: (image: SchemaContext['image']) => T) =>
+  defineCollection({
+    loader: glob({ pattern: `${file}.yaml`, base: './src/content/pages' }),
+    schema: ({ image }) => z.object({ seo: seoSchema, ...shape(image) }),
+  });
+
+const home = page('home', (image) => ({
+  hero: heroSchema(image),
+  story: proseSchema,
+  steps: stepsSchema,
+  gamesPreview: gamesPreviewSchema,
+  cta: ctaSchema,
+}));
+
+const gamesPage = page('games', () => ({
+  intro: introSchema,
+  catalog: catalogSchema,
+}));
+
+const request = page('request', () => ({
+  intro: introSchema,
+  form: formSchema,
+}));
+
+const donate = page('donate', () => ({
+  intro: introSchema,
+  info: proseSchema,
+  form: formSchema,
+}));
+
+const privacy = page('privacy', () => ({
+  intro: introSchema,
+  sections: z.array(proseSchema).min(1),
+}));
+
+const notFound = page('404', () => ({
+  intro: introSchema,
+}));
 
 /**
- * Game discs. One Markdown file per disc; the text below the frontmatter is the description.
- * Put the photo next to the file, e.g. `spider-man-2.md` + `spider-man-2.jpg`.
+ * Game discs: one folder per game, e.g. games/spider-man-2/index.md with its photos
+ * next to it. The text below the frontmatter is the description.
  */
 const games = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/games' }),
+  loader: glob({
+    pattern: '*/index.md',
+    base: './src/content/games',
+    generateId: ({ entry }) => entry.replace(/\/index\.md$/, ''),
+  }),
   schema: ({ image }) =>
     z.object({
-      title: z.string().min(1),
+      title: z.string().trim().min(1),
       platform: z.enum(['PS4', 'PS5']),
       condition: z.enum(['Like new', 'Good', 'Well loved']),
       status: z.enum(['available', 'reserved', 'given']).default('available'),
       /** PEGI age rating. */
-      pegi: optional(z.coerce.number().pipe(z.union([z.literal(3), z.literal(7), z.literal(12), z.literal(16), z.literal(18)]))),
+      pegi: optional(
+        z.coerce.number().pipe(z.union([z.literal(3), z.literal(7), z.literal(12), z.literal(16), z.literal(18)])),
+      ),
       genre: optionalText(),
-      photo: optional(image()),
-      photoAlt: optionalText(),
+      /** First photo is the cover. */
+      photos: optional(z.array(z.object({ src: image(), alt: optionalText() }))).transform((v) => v ?? []),
       /** Date added to the shelf; newest show first. */
       added: z.coerce.date(),
     }),
 });
 
-export const collections = { pages, games };
+export const collections = { home, gamesPage, request, donate, privacy, notFound, games };

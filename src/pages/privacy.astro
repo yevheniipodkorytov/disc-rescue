@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Intro from '../components/blocks/Intro.astro';
+import Prose from '../components/blocks/Prose.astro';
+import { getPage } from '../lib/pages';
+
+const { seo, intro, sections } = await getPage('privacy');
+---
+
+<BaseLayout {...seo}>
+  <Intro {...intro} />
+  {sections.map((section) => <Prose {...section} />)}
+</BaseLayout>

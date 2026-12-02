@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import type { SectionOf } from '../../content/sections';
+import type { Hero } from '../../content/schemas';
 import Button from '../ui/Button.astro';
 import DiscArt from '../ui/DiscArt.astro';
 
-type Props = SectionOf<'hero'>;
+type Props = Hero;
 const { eyebrow, heading, lead, actions, image } = Astro.props;
 ---
 

@@ -1,8 +1,8 @@
 ---
-import type { SectionOf } from '../../content/sections';
+import type { Steps } from '../../content/schemas';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-type Props = SectionOf<'steps'>;
+type Props = Steps;
 const { heading, lead, items } = Astro.props;
 ---
 

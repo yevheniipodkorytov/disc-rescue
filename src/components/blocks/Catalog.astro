@@ -1,10 +1,10 @@
 ---
-import type { SectionOf } from '../../content/sections';
+import type { Catalog } from '../../content/schemas';
 import { getGames } from '../../lib/games';
 import { ui } from '../../lib/ui';
 import GameCard from './GameCard.astro';
 
-type Props = SectionOf<'catalog'>;
+type Props = Catalog;
 const { emptyText } = Astro.props;
 
 const games = await getGames();

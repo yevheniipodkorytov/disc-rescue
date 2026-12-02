@@ -1,44 +1,47 @@
-title: Donate a disc
-description: Have PlayStation discs you don't play anymore? Donate them to Disc Rescue and give them a new player.
-sections:
-  - type: intro
-    heading: Donate a disc
-    lead: Got games collecting dust? Give them a new home. Every disc you donate goes to someone who'll play it, for free.
-  - type: prose
-    heading: What I'm looking for
-    paragraphs:
-      - PS4 and PS5 game discs, in any condition, as long as they still play. Cases and manuals are a bonus but not a must.
-      - Tell me what you have below, and I'll get back to you to arrange a handover in Stockholm.
-    highlights:
-      - title: PS4 & PS5 games
-        text: Any genre, any age. If it plays, it has a future.
-      - title: Always free to the next player
-        text: Donated discs are never sold. They're passed on, one at a time.
-  - type: form
-    formId: donate
-    heading: Tell me about your discs
-    submitLabel: Send
-    successMessage: Thank you! I'll get back to you soon to arrange the handover.
-    fields:
-      - name: name
-        label: Your name
-        required: true
-        autocomplete: name
-      - name: email
-        label: Email
-        type: email
-        required: true
-        autocomplete: email
-      - name: phone
-        label: Phone
-        type: tel
-        autocomplete: tel
-      - name: games
-        label: Which games?
-        type: textarea
-        required: true
-        placeholder: E.g. "Horizon Forbidden West (PS5), FIFA 21 (PS4)"
-    consent:
-      text: I agree that my details are used to arrange the donation.
-      linkLabel: Privacy notice
-      href: /privacy/
+seo:
+  title: Donate a disc
+  description: Have PlayStation discs you don't play anymore? Donate them to Disc Rescue and give them a new player.
+
+intro:
+  heading: Donate a disc
+  lead: Got games collecting dust? Give them a new home. Every disc you donate goes to someone who'll play it, for free.
+
+info:
+  heading: What I'm looking for
+  paragraphs:
+    - PS4 and PS5 game discs, in any condition, as long as they still play. Cases and manuals are a bonus but not a must.
+    - Tell me what you have below, and I'll get back to you to arrange a handover in Stockholm.
+  highlights:
+    - title: PS4 & PS5 games
+      text: Any genre, any age. If it plays, it has a future.
+    - title: Always free to the next player
+      text: Donated discs are never sold. They're passed on, one at a time.
+
+form:
+  formId: donate
+  heading: Tell me about your discs
+  submitLabel: Send
+  successMessage: Thank you! I'll get back to you soon to arrange the handover.
+  fields:
+    - name: name
+      label: Your name
+      required: true
+      autocomplete: name
+    - name: email
+      label: Email
+      type: email
+      required: true
+      autocomplete: email
+    - name: phone
+      label: Phone
+      type: tel
+      autocomplete: tel
+    - name: games
+      label: Which games?
+      type: textarea
+      required: true
+      placeholder: E.g. "Horizon Forbidden West (PS5), FIFA 21 (PS4)"
+  consent:
+    text: I agree that my details are used to arrange the donation.
+    linkLabel: Privacy notice
+    href: /privacy/

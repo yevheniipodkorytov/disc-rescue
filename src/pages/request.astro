@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Form from '../components/blocks/Form.astro';
+import Intro from '../components/blocks/Intro.astro';
+import { getPage } from '../lib/pages';
+
+const { seo, intro, form } = await getPage('request');
+---
+
+<BaseLayout {...seo} noindex>
+  <Intro {...intro} />
+  <Form {...form} />
+</BaseLayout>

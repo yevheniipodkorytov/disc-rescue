@@ -1,56 +1,57 @@
-description: Free PS4 and PS5 game discs in Stockholm. Pick one game, give it a new home, and help keep physical media alive.
-sections:
-  - type: hero
-    eyebrow: Free PS4 & PS5 games · Stockholm
-    heading: Physical games deserve a second life.
-    lead: I'm giving away my PlayStation discs for free. Pick one game, take it home, and help keep physical media alive.
-    actions:
-      - label: Browse the games
-        href: /games/
-      - label: Donate a disc
-        href: /donate/
-        variant: secondary
+seo:
+  title: ""
+  description: Free PS4 and PS5 game discs in Stockholm. Pick one game, give it a new home, and help keep physical media alive.
 
-  - type: prose
-    tone: surface
-    eyebrow: Why I'm doing this
-    heading: Digital-only is coming. I'm not ready to let go.
-    paragraphs:
-      - PlayStation is moving away from physical discs, and that made me sad. A disc is something you actually own. You can lend it to a friend, sell it, or take it off the shelf in twenty years and it still works.
-      - Downloads can disappear when a store shuts down or a licence changes. A disc on your shelf can't.
-      - So instead of letting my games collect dust, I'm passing them on. Every disc that gets played again is a small vote for physical media.
-    highlights:
-      - title: Free, always
-        text: No fees, no catch. You just pick a game.
-      - title: One at a time
-        text: One disc per person, so there's enough for everyone.
-      - title: Pass it on
-        text: Done playing? Give it to a friend, or bring it back.
-
-  - type: steps
-    heading: How it works
-    items:
-      - title: Pick a game
-        text: Browse the shelf and put one disc in your basket.
-      - title: Leave your details
-        text: Your name, email and phone, so I can reach you.
-      - title: Meet up
-        text: I'll get in touch to agree on a pickup in Stockholm.
-      - title: Play & pass it on
-        text: Enjoy it. When you're done, give it a new home again.
-
-  - type: gamesPreview
-    heading: Fresh on the shelf
-    lead: The newest discs looking for a new player.
-    limit: 3
-    action:
-      label: See all games
+hero:
+  eyebrow: Free PS4 & PS5 games · Stockholm
+  heading: Physical games deserve a second life.
+  lead: I'm giving away my PlayStation discs for free. Pick one game, take it home, and help keep physical media alive.
+  actions:
+    - label: Browse the games
       href: /games/
+    - label: Donate a disc
+      href: /donate/
       variant: secondary
 
-  - type: cta
-    heading: Have discs you don't play anymore?
-    text: Donate them to Disc Rescue and I'll find them a new player.
-    actions:
-      - label: Donate a disc
-        href: /donate/
+story:
+  eyebrow: Why I'm doing this
+  heading: Digital-only is coming. I'm not ready to let go.
+  paragraphs:
+    - PlayStation is moving away from physical discs, and that made me sad. A disc is something you actually own. You can lend it to a friend, sell it, or take it off the shelf in twenty years and it still works.
+    - Downloads can disappear when a store shuts down or a licence changes. A disc on your shelf can't.
+    - So instead of letting my games collect dust, I'm passing them on. Every disc that gets played again is a small vote for physical media.
+  highlights:
+    - title: Free, always
+      text: No fees, no catch. You just pick a game.
+    - title: One at a time
+      text: One disc per person, so there's enough for everyone.
+    - title: Pass it on
+      text: Done playing? Give it to a friend, or bring it back.
+
+steps:
+  heading: How it works
+  items:
+    - title: Pick a game
+      text: Browse the shelf and put one disc in your basket.
+    - title: Leave your details
+      text: Your name, email and phone, so I can reach you.
+    - title: Meet up
+      text: I'll get in touch to agree on a pickup in Stockholm.
+    - title: Play & pass it on
+      text: Enjoy it. When you're done, give it a new home again.
+
+gamesPreview:
+  heading: Fresh on the shelf
+  lead: The newest discs looking for a new player.
+  limit: 3
+  action:
+    label: See all games
+    href: /games/
+    variant: secondary
+
+cta:
+  heading: Have discs you don't play anymore?
+  text: Donate them to Disc Rescue and I'll find them a new player.
+  actions:
+    - label: Donate a disc
+      href: /donate/

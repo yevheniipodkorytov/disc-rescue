@@ -12,7 +12,8 @@ interface Props {
 }
 
 const { game, headingLevel: Heading = 'h3' } = Astro.props;
-const { title, platform, condition, status, pegi, genre, photo, photoAlt } = game.data;
+const { title, platform, condition, status, pegi, genre, photos } = game.data;
+const cover = photos[0];
 const { Content } = await render(game);
 const available = status === 'available';
 ---
@@ -23,10 +24,10 @@ const available = status === 'available';
 >
   <div class="relative aspect-[4/5] bg-surface-2">
     {
-      photo ? (
+      cover ? (
         <Image
-          src={photo}
-          alt={photoAlt ?? `${title} disc and case`}
+          src={cover.src}
+          alt={cover.alt ?? title}
           widths={[320, 480, 640]}
           sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw"
           class="size-full object-cover"

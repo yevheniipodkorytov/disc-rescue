@@ -1,9 +1,12 @@
 ---
-import type { SectionOf } from '../../content/sections';
+import type { Prose } from '../../content/schemas';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-type Props = SectionOf<'prose'>;
-const { eyebrow, heading, paragraphs, highlights, tone } = Astro.props;
+type Props = Prose & {
+  /** Background style; a layout choice, so it's set in the page, not in content. */
+  tone?: 'plain' | 'surface';
+};
+const { eyebrow, heading, paragraphs, highlights, tone = 'plain' } = Astro.props;
 ---
 
 <section class:list={['section', tone === 'surface' && 'bg-surface']}>

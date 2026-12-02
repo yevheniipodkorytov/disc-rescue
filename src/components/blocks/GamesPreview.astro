@@ -1,11 +1,11 @@
 ---
-import type { SectionOf } from '../../content/sections';
+import type { GamesPreview } from '../../content/schemas';
 import { getAvailableGames } from '../../lib/games';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import GameCard from './GameCard.astro';
 
-type Props = SectionOf<'gamesPreview'>;
+type Props = GamesPreview;
 const { heading, lead, limit, action } = Astro.props;
 
 const games = (await getAvailableGames()).slice(0, limit);

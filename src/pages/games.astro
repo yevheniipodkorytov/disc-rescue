@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Catalog from '../components/blocks/Catalog.astro';
+import Intro from '../components/blocks/Intro.astro';
+import { getPage } from '../lib/pages';
+
+const { seo, intro, catalog } = await getPage('gamesPage');
+---
+
+<BaseLayout {...seo}>
+  <Intro {...intro} />
+  <Catalog {...catalog} />
+</BaseLayout>

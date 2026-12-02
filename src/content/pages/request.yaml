@@ -1,39 +1,40 @@
-title: Your pick
-description: Request your free game disc from Disc Rescue.
-noindex: true
-sections:
-  - type: intro
-    heading: Your pick
-    lead: Almost there. Leave your details and I'll get in touch to arrange a pickup in Stockholm.
-  - type: form
-    formId: request
-    submitLabel: Request this game
-    successMessage: Thanks! Your request is in. I'll contact you soon to arrange the pickup.
-    fields:
-      - name: game
-        label: Game
-        type: game
-        required: true
-        hint: One game per person at a time.
-      - name: name
-        label: Your name
-        required: true
-        autocomplete: name
-      - name: email
-        label: Email
-        type: email
-        required: true
-        autocomplete: email
-      - name: phone
-        label: Phone
-        type: tel
-        required: true
-        autocomplete: tel
-      - name: message
-        label: Anything I should know?
-        type: textarea
-        placeholder: E.g. when and where suits you for pickup.
-    consent:
-      text: I agree that my details are used to arrange the pickup.
-      linkLabel: Privacy notice
-      href: /privacy/
+seo:
+  title: Your pick
+  description: Request your free game disc from Disc Rescue.
+
+intro:
+  heading: Your pick
+  lead: Almost there. Leave your details and I'll get in touch to arrange a pickup in Stockholm.
+
+form:
+  formId: request
+  submitLabel: Request this game
+  successMessage: Thanks! Your request is in. I'll contact you soon to arrange the pickup.
+  fields:
+    - name: game
+      label: Game
+      type: game
+      required: true
+      hint: One game per person at a time.
+    - name: name
+      label: Your name
+      required: true
+      autocomplete: name
+    - name: email
+      label: Email
+      type: email
+      required: true
+      autocomplete: email
+    - name: phone
+      label: Phone
+      type: tel
+      required: true
+      autocomplete: tel
+    - name: message
+      label: Anything I should know?
+      type: textarea
+      placeholder: E.g. when and where suits you for pickup.
+  consent:
+    text: I agree that my details are used to arrange the pickup.
+    linkLabel: Privacy notice
+    href: /privacy/

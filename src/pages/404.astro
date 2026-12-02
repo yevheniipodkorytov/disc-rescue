@@ -1,14 +1,11 @@
 ---
-/** "Page not found": content comes from src/content/pages/404.yaml. */
-import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Sections from '../components/blocks/Sections.astro';
+import Intro from '../components/blocks/Intro.astro';
+import { getPage } from '../lib/pages';
 
-const page = await getEntry('pages', '404');
-if (!page) throw new Error('Missing src/content/pages/404.yaml');
-const { title, description, sections } = page.data;
+const { seo, intro } = await getPage('notFound');
 ---
 
-<BaseLayout title={title} description={description} noindex>
-  <Sections sections={sections} />
+<BaseLayout {...seo} noindex>
+  <Intro {...intro} />
 </BaseLayout>

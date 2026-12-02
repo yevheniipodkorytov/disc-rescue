@@ -1,8 +1,8 @@
 ---
-import type { SectionOf } from '../../content/sections';
+import type { Cta } from '../../content/schemas';
 import Button from '../ui/Button.astro';
 
-type Props = SectionOf<'cta'>;
+type Props = Cta;
 const { heading, text, actions } = Astro.props;
 ---
 
