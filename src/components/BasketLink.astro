@@ -1,0 +1,38 @@
+---
+/** Header basket: shows whether a game is picked (max one). Disc Rescue specific. */
+---
+
+<a
+  href="/request/"
+  data-basket-link
+  aria-label="Your pick: none yet"
+  class="relative inline-flex min-h-11 items-center gap-2 rounded-button border border-border px-3 text-sm font-semibold transition hover:bg-surface-2 sm:px-4"
+>
+  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"></circle>
+    <circle cx="12" cy="12" r="2.5"></circle>
+  </svg>
+  <span class="hidden sm:inline">Your pick</span>
+  <span
+    data-basket-count
+    class="flex size-5 items-center justify-center rounded-full bg-surface-2 text-xs text-muted data-[filled]:bg-accent data-[filled]:text-accent-contrast"
+    aria-hidden="true">0</span
+  >
+</a>
+
+<script>
+  import { BASKET_EVENT, getPicked, type Picked } from '../lib/basket';
+
+  const link = document.querySelector<HTMLAnchorElement>('[data-basket-link]');
+  const count = link?.querySelector<HTMLElement>('[data-basket-count]');
+
+  function update(pick: Picked | null) {
+    if (!link || !count) return;
+    count.textContent = pick ? '1' : '0';
+    count.toggleAttribute('data-filled', Boolean(pick));
+    link.setAttribute('aria-label', pick ? `Your pick: ${pick.title} (${pick.platform})` : 'Your pick: none yet');
+  }
+
+  window.addEventListener(BASKET_EVENT, (e) => update((e as CustomEvent<Picked | null>).detail));
+  update(getPicked());
+</script>

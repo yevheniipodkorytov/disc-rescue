@@ -1,0 +1,8 @@
+title: Games
+description: Browse free PS4 and PS5 game discs in Stockholm and pick one to take home.
+sections:
+  - type: intro
+    heading: The shelf
+    lead: Every disc here is free. Pick one, and it's yours. The photos show the actual discs.
+  - type: catalog
+    emptyText: The shelf is empty right now. Check back soon, or donate a disc!

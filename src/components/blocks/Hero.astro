@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { SectionOf } from '../../content/sections';
+import Button from '../ui/Button.astro';
+import DiscArt from '../ui/DiscArt.astro';
+
+type Props = SectionOf<'hero'>;
+const { eyebrow, heading, lead, actions, image } = Astro.props;
+---
+
+<section class="overflow-hidden">
+  <div class="container-site grid items-center gap-12 py-16 md:grid-cols-[1.2fr_1fr] md:py-24">
+    <div>
+      {eyebrow && <p class="mb-4 text-sm font-semibold tracking-wide text-accent uppercase">{eyebrow}</p>}
+      <h1 class="font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl">{heading}</h1>
+      {lead && <p class="mt-6 max-w-xl text-lg text-pretty text-muted sm:text-xl">{lead}</p>}
+      {
+        actions.length > 0 && (
+          <div class="mt-8 flex flex-wrap gap-3">
+            {actions.map((a) => (
+              <Button href={a.href} variant={a.variant}>
+                {a.label}
+              </Button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      image ? (
+        <Image
+          src={image.src}
+          alt={image.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 48rem) 40vw, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full rounded-card object-cover"
+        />
+      ) : (
+        <div class="relative mx-auto w-64 sm:w-80 md:w-full md:max-w-sm">
+          <DiscArt class="w-full" />
+          <DiscArt class="absolute -right-6 -bottom-6 w-2/5 opacity-90" />
+        </div>
+      )
+    }
+  </div>
+</section>

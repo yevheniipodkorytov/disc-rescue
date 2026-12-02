@@ -1,0 +1,12 @@
+---
+import type { SectionOf } from '../../content/sections';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+type Props = Omit<SectionOf<'intro'>, 'type'>;
+const { heading, lead } = Astro.props;
+---
+
+<section class="container-site pt-12 pb-4 sm:pt-16">
+  <SectionHeading as="h1" heading={heading} lead={lead} />
+  <slot />
+</section>

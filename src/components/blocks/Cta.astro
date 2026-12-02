@@ -1,0 +1,29 @@
+---
+import type { SectionOf } from '../../content/sections';
+import Button from '../ui/Button.astro';
+
+type Props = SectionOf<'cta'>;
+const { heading, text, actions } = Astro.props;
+---
+
+<section class="section">
+  <div class="container-site">
+    <div
+      class="flex flex-col items-start gap-6 rounded-card border border-border bg-surface-2 p-8 sm:p-12 md:flex-row md:items-center md:justify-between"
+    >
+      <div class="max-w-xl">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-balance sm:text-3xl">{heading}</h2>
+        {text && <p class="mt-3 text-lg text-muted">{text}</p>}
+      </div>
+      <div class="flex flex-wrap gap-3">
+        {
+          actions.map((a) => (
+            <Button href={a.href} variant={a.variant}>
+              {a.label}
+            </Button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

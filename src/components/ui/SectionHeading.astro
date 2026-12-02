@@ -1,0 +1,24 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  lead?: string;
+  /** h1 for the first section on a page, h2 otherwise. */
+  as?: 'h1' | 'h2';
+  center?: boolean;
+}
+const { eyebrow, heading, lead, as: Tag = 'h2', center = false } = Astro.props;
+---
+
+<div class:list={['max-w-2xl', center && 'mx-auto text-center']}>
+  {eyebrow && <p class="mb-3 text-sm font-semibold tracking-wide text-accent uppercase">{eyebrow}</p>}
+  <Tag
+    class:list={[
+      'font-display font-bold tracking-tight text-balance',
+      Tag === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl',
+    ]}
+  >
+    {heading}
+  </Tag>
+  {lead && <p class="mt-4 text-lg text-pretty text-muted">{lead}</p>}
+</div>

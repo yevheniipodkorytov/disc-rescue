@@ -1,0 +1,36 @@
+---
+import type { SectionOf } from '../../content/sections';
+import { getAvailableGames } from '../../lib/games';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import GameCard from './GameCard.astro';
+
+type Props = SectionOf<'gamesPreview'>;
+const { heading, lead, limit, action } = Astro.props;
+
+const games = (await getAvailableGames()).slice(0, limit);
+---
+
+{
+  games.length > 0 && (
+    <section class="section bg-surface">
+      <div class="container-site">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading heading={heading} lead={lead} />
+          {action && (
+            <Button href={action.href} variant={action.variant}>
+              {action.label}
+            </Button>
+          )}
+        </div>
+        <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {games.map((game) => (
+            <li>
+              <GameCard game={game} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

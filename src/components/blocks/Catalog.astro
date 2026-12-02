@@ -1,0 +1,61 @@
+---
+import type { SectionOf } from '../../content/sections';
+import { getGames } from '../../lib/games';
+import GameCard from './GameCard.astro';
+
+type Props = SectionOf<'catalog'>;
+const { emptyText } = Astro.props;
+
+const games = await getGames();
+const platforms = [...new Set(games.map((g) => g.data.platform))].sort();
+const filters = [
+  { value: 'all', label: 'All' },
+  ...platforms.map((p) => ({ value: p, label: p })),
+];
+---
+
+<section class="section pt-8">
+  <div class="catalog container-site">
+    {
+      games.length === 0 ? (
+        <p class="rounded-card border border-border bg-surface p-8 text-center text-muted">{emptyText}</p>
+      ) : (
+        <>
+          {platforms.length > 1 && (
+            <fieldset class="mb-8 flex flex-wrap gap-2">
+              <legend class="sr-only">Filter by platform</legend>
+              {filters.map((f, i) => (
+                <label class="cursor-pointer rounded-button border border-border px-4 py-2 text-sm font-semibold text-muted transition hover:text-text has-checked:border-accent has-checked:bg-accent has-checked:text-accent-contrast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+                  <input
+                    type="radio"
+                    name="platform"
+                    value={f.value}
+                    class="sr-only"
+                    checked={i === 0}
+                    data-filter={f.value}
+                  />
+                  {f.label}
+                </label>
+              ))}
+            </fieldset>
+          )}
+          <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {games.map((game) => (
+              <li data-platform={game.data.platform}>
+                <GameCard game={game} headingLevel="h2" />
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  /* CSS-only platform filter: no JavaScript needed. */
+  .catalog:has([data-filter='PS4']:checked) li:not([data-platform='PS4']),
+  .catalog:has([data-filter='PS5']:checked) li:not([data-platform='PS5']) {
+    display: none;
+  }
+</style>

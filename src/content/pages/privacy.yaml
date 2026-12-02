@@ -1,0 +1,20 @@
+title: Privacy
+description: How Disc Rescue handles your contact details.
+sections:
+  - type: intro
+    heading: Privacy notice
+    lead: "Short version: I only use your details to hand over a disc, and I delete them afterwards."
+  - type: prose
+    heading: What I collect and why
+    paragraphs:
+      - When you request or donate a game, you give me your name, email, phone number (if you add it), the game(s) and any message you write. I use this only to contact you and arrange the handover. The legal basis is your consent, which you give when you tick the box on the form.
+      - I don't sell or share your details with anyone, and I don't use them for marketing.
+      - I delete your details within 3 months after the handover, or sooner if you ask.
+  - type: prose
+    heading: Cookies and your device
+    paragraphs:
+      - This site uses no cookies and no tracking. Your basket (the one game you picked) is saved only in your own browser, so it's still there when you come back. It never leaves your device unless you send the request form.
+  - type: prose
+    heading: Your rights
+    paragraphs:
+      - You can ask to see, correct or delete your details at any time, and you can withdraw your consent. Just email me using the address at the bottom of the page. If you're unhappy with how I handle your data, you can contact the Swedish Authority for Privacy Protection (IMY).

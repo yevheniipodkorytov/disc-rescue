@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Seo, { type SeoProps } from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BasketLink from '../components/BasketLink.astro';
 import { site } from '../lib/site';
 
 type Props = SeoProps;
@@ -25,7 +26,9 @@ const seo = Astro.props;
     >
       Skip to content
     </a>
-    <Header />
+    <Header>
+      <BasketLink slot="actions" />
+    </Header>
     <main id="main" class="flex-1">
       <slot />
     </main>

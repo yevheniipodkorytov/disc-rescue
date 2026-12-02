@@ -1,0 +1,41 @@
+---
+/** Decorative CSS disc (no image file). Size it with a width class, e.g. class="w-40". */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['disc aspect-square rounded-full', className]} aria-hidden="true">
+  <div class="disc-hub"></div>
+</div>
+
+<style>
+  .disc {
+    position: relative;
+    background:
+      radial-gradient(circle, transparent 0 30%, rgb(255 255 255 / 0.08) 30.5% 31%, transparent 31.5%),
+      radial-gradient(circle, transparent 0 62%, rgb(0 0 0 / 0.12) 62.5% 63%, transparent 63.5%),
+      conic-gradient(
+        from 200deg,
+        #c9cdd6,
+        #9ad9e8,
+        #d6c2f0,
+        #f4e0a8,
+        #c9cdd6,
+        #a8e6cf,
+        #e9b8d0,
+        #c9cdd6
+      );
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.25),
+      0 20px 50px -20px rgb(0 0 0 / 0.6);
+  }
+  .disc-hub {
+    position: absolute;
+    inset: 36%;
+    border-radius: 999px;
+    background: radial-gradient(circle, var(--color-bg) 0 38%, #e8eaef 39% 100%);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+  }
+</style>
