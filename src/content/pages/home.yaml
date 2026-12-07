@@ -3,18 +3,18 @@ seo:
   description: Free PS4 and PS5 game discs in Stockholm. Pick one game, give it a new home, and help keep physical media alive.
 hero:
   eyebrow: Free PS4 & PS5 games · Stockholm
-  heading: Physical games rescue
+  heading: Physical games rescue edited
   lead: I'm giving away my PlayStation discs for free. Bring your own disc which you no loner play and take any disc from available collection
+  labels:
+    - PlayStation
+    - Xbox
+    - Nintendo Switch
   actions:
     - label: Browse the games
       href: /games/
     - label: Donate a disc
       href: /donate/
       variant: secondary
-  labels:
-    - PlayStation
-    - Xbox
-    - Nintendo Switch
 story:
   eyebrow: Why I'm doing this
   heading: Digital-only is coming. I'm not ready to let go.
