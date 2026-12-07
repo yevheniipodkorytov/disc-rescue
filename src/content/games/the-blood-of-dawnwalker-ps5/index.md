@@ -1,5 +1,5 @@
 ---
-title: The Blood of Dawnwalker PS5
+title: The Blood of Dawnwalker
 platform: PS5
 condition: Good
 status: available
@@ -10,4 +10,4 @@ photos:
 added: 2026-12-02
 ---
 
-**The Blood of Dawnwalker** is an open-world **dark fantasy action RPG** and the first game in the **Dawnwalker** saga. In 14th-century Europe, Coen is human by day and a vampire by night, struggling to save his family as his choices shape the story. It is a single-player game with distinct day-and-night gameplay.
+Story-driven dark fantasy RPG set in 14th-century Europe. You play Coen, a man who is human by day and a vampire by night, trying to save his family. Single-player.
