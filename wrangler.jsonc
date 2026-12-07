@@ -4,6 +4,10 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "disc-rescue",
   "compatibility_date": "2026-12-01",
+  // Public address: https://disc-rescue.yevheniipodkorytov.workers.dev
+  "workers_dev": true,
+  // Per-branch test addresses: off for now (the CMS publishes straight to main).
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     // Unknown URLs show our own 404.html (with a real 404 status).

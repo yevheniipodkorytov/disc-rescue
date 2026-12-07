@@ -11,7 +11,7 @@ backend:
   auth_type: additions
   base_url: https://REPLACE-WITH-ADDITIONS-WORKER.workers.dev
 
-site_url: https://disc-rescue.example.workers.dev
+site_url: https://disc-rescue.yevheniipodkorytov.workers.dev
 
 # Uploads for site-wide images (logo, share image). Game photos live next to each game.
 media_folder: public/uploads
