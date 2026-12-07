@@ -1,49 +1,63 @@
 ---
 import { Image } from 'astro:assets';
 import type { Hero } from '../../content/schemas';
+import { site } from '../../lib/site';
 import Button from '../ui/Button.astro';
 import DiscArt from '../ui/DiscArt.astro';
+import Window from '../ui/Window.astro';
 
 type Props = Hero;
-const { eyebrow, heading, lead, actions, image } = Astro.props;
+const { eyebrow, heading, lead, actions, labels, image } = Astro.props;
 ---
 
-<section class="overflow-hidden">
-  <div class="container-site grid items-center gap-12 py-16 md:grid-cols-[1.2fr_1fr] md:py-24">
-    <div>
-      {eyebrow && <p class="mb-4 text-sm font-semibold tracking-wide text-accent uppercase">{eyebrow}</p>}
-      <h1 class="font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl">{heading}</h1>
-      {lead && <p class="mt-6 max-w-xl text-lg text-pretty text-muted sm:text-xl">{lead}</p>}
-      {
-        actions.length > 0 && (
-          <div class="mt-8 flex flex-wrap gap-3">
-            {actions.map((a) => (
-              <Button href={a.href} variant={a.variant}>
-                {a.label}
-              </Button>
-            ))}
-          </div>
-        )
-      }
-    </div>
-
-    {
-      image ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 48rem) 40vw, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          class="w-full rounded-card object-cover"
-        />
-      ) : (
-        <div class="relative mx-auto w-64 sm:w-80 md:w-full md:max-w-sm">
-          <DiscArt class="w-full" />
-          <DiscArt class="absolute -right-6 -bottom-6 w-2/5 opacity-90" />
+<section class="section pt-6 sm:pt-10">
+  <div class="container-site">
+    <Window title={`${site.name} — Welcome`} bodyClass="p-6 sm:p-10">
+      <div class="grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+        <div>
+          {eyebrow && <p class="mb-3 text-sm font-bold text-link">{eyebrow}</p>}
+          <h1 class="font-display text-4xl font-bold text-balance text-[#0b3a91] sm:text-5xl">{heading}</h1>
+          {lead && <p class="mt-5 max-w-xl text-lg text-pretty text-muted">{lead}</p>}
+          {
+            actions.length > 0 && (
+              <div class="mt-8 flex flex-wrap gap-3">
+                {actions.map((a) => (
+                  <Button href={a.href} variant={a.variant}>
+                    {a.label}
+                  </Button>
+                ))}
+              </div>
+            )
+          }
         </div>
-      )
-    }
+
+        {
+          image ? (
+            <Image
+              src={image.src}
+              alt={image.alt}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 48rem) 40vw, 100vw"
+              loading="eager"
+              fetchpriority="high"
+              class="w-full border border-border object-cover"
+            />
+          ) : (
+            <div class="flex items-center justify-center gap-6 sm:gap-8">
+              <DiscArt class="w-32 shrink-0 sm:w-44 md:w-52" />
+              {labels.length > 0 && (
+                <ul class="flex flex-col gap-2">
+                  {labels.map((l) => (
+                    <li class="rounded-button border border-[#1d4fb4] bg-[#245edb] px-3 py-1 text-sm font-bold whitespace-nowrap text-white shadow-sm">
+                      {l}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </Window>
   </div>
 </section>

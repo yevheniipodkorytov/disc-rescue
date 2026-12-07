@@ -1,34 +1,36 @@
 ---
 import type { Prose } from '../../content/schemas';
 import SectionHeading from '../ui/SectionHeading.astro';
+import Window from '../ui/Window.astro';
 
-type Props = Prose & {
-  /** Background style; a layout choice, so it's set in the page, not in content. */
-  tone?: 'plain' | 'surface';
-};
-const { eyebrow, heading, paragraphs, highlights, tone = 'plain' } = Astro.props;
+type Props = Prose;
+const { eyebrow, heading, paragraphs, highlights } = Astro.props;
 ---
 
-<section class:list={['section', tone === 'surface' && 'bg-surface']}>
-  <div class="container-site grid gap-10 lg:grid-cols-2 lg:gap-16">
-    <div>
-      <SectionHeading eyebrow={eyebrow} heading={heading} />
-      <div class="mt-6 max-w-prose space-y-4 text-lg text-pretty text-muted">
-        {paragraphs.map((p) => <p>{p}</p>)}
-      </div>
-    </div>
+<section class="section">
+  <div class="container-site">
+    <Window title={eyebrow ?? heading} bodyClass="p-0">
+      <div class:list={['grid', highlights.length > 0 && 'lg:grid-cols-[1fr_20rem]']}>
+        <div class="p-6 sm:p-8">
+          <SectionHeading heading={heading} />
+          <div class="mt-4 max-w-prose space-y-4 text-pretty">
+            {paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
 
-    {
-      highlights.length > 0 && (
-        <ul class="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          {highlights.map((h) => (
-            <li class:list={['rounded-card border border-border p-6', tone === 'surface' ? 'bg-bg' : 'bg-surface']}>
-              <p class="font-display text-lg font-semibold">{h.title}</p>
-              <p class="mt-1 text-muted">{h.text}</p>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+        {
+          highlights.length > 0 && (
+            <ul class="grid content-start gap-3 bg-[linear-gradient(180deg,#7ba2e7_0%,#6375d6_100%)] p-4 sm:grid-cols-3 lg:grid-cols-1">
+              {highlights.map((h) => (
+                <li class="taskpane">
+                  <p class="taskpane-head">{h.title}</p>
+                  <p class="px-3 py-2 text-sm text-[#0c2a66]">{h.text}</p>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </Window>
   </div>
 </section>

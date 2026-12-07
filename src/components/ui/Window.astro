@@ -1,0 +1,40 @@
+---
+/**
+ * A desktop-style window: title bar + body. The title bar is decoration
+ * (its text is aria-hidden when the body repeats it as a real heading).
+ * No fake minimize/maximize/close buttons: pass real ones via slot="controls".
+ */
+interface Props {
+  title: string;
+  /** "content" = white body (reading), "dialog" = beige body (forms, banners). */
+  variant?: 'content' | 'dialog';
+  /** Grey title bar, e.g. for items that aren't available. */
+  inactive?: boolean;
+  /** Hide the title text from screen readers (when it duplicates a heading). */
+  decorativeTitle?: boolean;
+  class?: string;
+  bodyClass?: string;
+  icon?: string;
+}
+
+const {
+  title,
+  variant = 'content',
+  inactive = false,
+  decorativeTitle = true,
+  class: className,
+  bodyClass,
+  icon,
+} = Astro.props;
+---
+
+<div class:list={['window flex flex-col', variant === 'dialog' && 'window-dialog', className]}>
+  <div class:list={['window-title', inactive && 'window-title-inactive']}>
+    {icon && <img src={icon} alt="" width="16" height="16" class="size-4 shrink-0" />}
+    <span class="min-w-0 flex-1 truncate" aria-hidden={decorativeTitle ? 'true' : undefined}>{title}</span>
+    <slot name="controls" />
+  </div>
+  <div class:list={['flex-1', bodyClass ?? 'p-5 sm:p-6']}>
+    <slot />
+  </div>
+</div>

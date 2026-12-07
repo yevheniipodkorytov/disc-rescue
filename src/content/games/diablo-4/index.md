@@ -13,4 +13,4 @@ photos:
 added: 2026-12-02
 ---
 
-Discover the critically acclaimed franchise that defined the Action RPG genre. As the battle between the High Heavens and Burning Hells rages on, so too does your chance to fight for good to prevail. Hatred devours Sanctuary as evil spreads and a new wave of cultists and worshippers arise to embrace Lilith’s coming. Only a brave few dare to face this threat and bring light to the all-consuming darkness.
+Dark fantasy action RPG: fight hordes of demons, collect loot and keep making your hero stronger. Play solo or with friends. Cross-gen bundle; needs an internet connection to play.

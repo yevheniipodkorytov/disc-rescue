@@ -11,6 +11,10 @@ hero:
     - label: Donate a disc
       href: /donate/
       variant: secondary
+  labels:
+    - PlayStation
+    - Xbox
+    - Nintendo Switch
 story:
   eyebrow: Why I'm doing this
   heading: Digital-only is coming. I'm not ready to let go.

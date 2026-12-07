@@ -1,32 +1,63 @@
 /*
- * Site theme tokens.
- * This is the ONLY file that should change between client sites for look & feel.
+ * Site theme tokens: the "Retro desktop" look (early-2000s desktop OS, homage only).
+ * Together with skin.css this is what changes between client sites for look & feel.
  * Declared in Tailwind's @theme, so each token becomes both a CSS variable
  * (var(--color-accent)) and a utility (bg-accent, text-muted, rounded-card, font-display…).
  */
 @theme {
   /* Colors */
-  --color-bg: #0f1115;
-  --color-surface: #181b22;
-  --color-surface-2: #222631;
-  --color-text: #eef0f4;
-  --color-muted: #a3a9b7;
-  --color-border: #2e3340;
-  --color-accent: #ffb547;
-  --color-accent-contrast: #1a1205;
+  --color-bg: #5a92e0; /* desktop sky, used behind everything */
+  --color-surface: #ffffff; /* content window body */
+  --color-surface-2: #ece9d8; /* dialog / control beige */
+  --color-text: #1b1b1b;
+  --color-muted: #4a4a4a;
+  --color-border: #aca899; /* 3D control shadow */
+  --color-frame: #0831d9; /* window frame blue */
+  --color-link: #0b4fc1;
+  --color-accent: #2f8a2f; /* green "start" button */
+  --color-accent-contrast: #ffffff;
+  --color-highlight: #f8b330; /* orange hover glow */
+  --color-balloon: #ffffe1; /* tooltip yellow */
 
   /* Typography */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-sans);
+  --font-sans: Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
 
   /* Shape */
-  --radius-card: 1rem;
-  --radius-button: 999px;
+  --radius-card: 8px;
+  --radius-button: 3px;
 }
 
 /* Non-utility tokens */
 :root {
   /* Layout */
   --container-max: 72rem;
-  --section-space: clamp(3rem, 8vw, 6rem);
+  --section-space: clamp(0.6rem, 1.5vw, 1rem);
+
+  /* Gradients */
+  --gradient-desktop: linear-gradient(180deg, #3f7fd9 0%, #6aa4ea 35%, #a9cdf3 75%, #d2e5f8 100%);
+  --gradient-title: linear-gradient(
+    180deg,
+    #0997ff 0%,
+    #0053ee 8%,
+    #0050ee 40%,
+    #0066ff 88%,
+    #0066ff 93%,
+    #005bff 95%,
+    #003dd7 96%,
+    #003dd7 100%
+  );
+  --gradient-title-inactive: linear-gradient(180deg, #a3b8ec 0%, #8ba3e3 10%, #7c96df 50%, #8aa3e5 90%, #7891d9 100%);
+  --gradient-taskbar: linear-gradient(
+    180deg,
+    #3168d5 0%,
+    #4993e6 3%,
+    #2157d7 6%,
+    #2663e0 10%,
+    #245edb 90%,
+    #1941a5 100%
+  );
+  --gradient-start: linear-gradient(180deg, #5cbf5c 0%, #3f9f3f 45%, #2f8a2f 55%, #297a29 100%);
+  --gradient-button: linear-gradient(180deg, #ffffff 0%, #f4f3ee 60%, #ecebe6 86%, #d6d0c5 100%);
+  --gradient-taskpane-head: linear-gradient(90deg, #ffffff 0%, #c6d3f7 100%);
 }
