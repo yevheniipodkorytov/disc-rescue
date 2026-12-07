@@ -9,7 +9,7 @@ backend:
   branch: main
   # Username/password login through Sveltia CMS Additions (runs in the site owner's Cloudflare).
   auth_type: additions
-  base_url: https://REPLACE-WITH-ADDITIONS-WORKER.workers.dev
+  base_url: https://sveltia-cms-additions.yevheniipodkorytov.workers.dev
 
 site_url: https://disc-rescue.yevheniipodkorytov.workers.dev
 
