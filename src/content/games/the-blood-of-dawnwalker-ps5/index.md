@@ -1,8 +1,8 @@
 ---
 title: The Blood of Dawnwalker PS5
 platform: PS5
-condition: Like new
-status: given
+condition: Good
+status: available
 pegi: '18'
 genre: RPG
 photos:
