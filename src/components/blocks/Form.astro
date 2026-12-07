@@ -5,6 +5,7 @@ import { site } from '../../lib/site';
 import { fill } from '../../lib/schema';
 import { ui } from '../../lib/ui';
 import SectionHeading from '../ui/SectionHeading.astro';
+import Window from '../ui/Window.astro';
 
 type Props = Form;
 const { formId, heading, lead, endpoint, fields, submitLabel, successMessage, consent } = Astro.props;
@@ -12,18 +13,18 @@ const { formId, heading, lead, endpoint, fields, submitLabel, successMessage, co
 const needsGames = fields.some((f) => f.type === 'game');
 const games = needsGames ? await getAvailableGames() : [];
 
-const inputClass =
-  'mt-2 block w-full rounded-card border border-border bg-bg px-4 py-3 text-text placeholder:text-muted/70 focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent';
+const inputClass = 'field mt-1.5';
 const fieldId = (f: FormField) => `${formId}-${f.name}`;
 const notConnected = fill(ui.forms.notConnected, { email: site.contact.email });
 ---
 
-<section class="section pt-8">
+<section class="section">
   <div class="container-site">
+    <Window title={heading ?? submitLabel} variant="dialog" controls="close" class="max-w-2xl">
     {heading && <SectionHeading heading={heading} lead={lead} />}
 
     <form
-      class:list={['max-w-xl space-y-5 rounded-card border border-border bg-surface p-6 sm:p-8', heading && 'mt-8']}
+      class:list={['space-y-4', heading && 'mt-6']}
       method="post"
       action={endpoint ?? undefined}
       data-site-form
@@ -36,10 +37,10 @@ const notConnected = fill(ui.forms.notConnected, { email: site.contact.email });
       {
         fields.map((f) => (
           <div>
-            <label for={fieldId(f)} class="block font-semibold">
+            <label for={fieldId(f)} class="block font-bold">
               {f.label}
               {f.required ? (
-                <span class="text-accent" aria-hidden="true">
+                <span class="text-[#c33414]" aria-hidden="true">
                   {' '}
                   *
                 </span>
@@ -48,7 +49,7 @@ const notConnected = fill(ui.forms.notConnected, { email: site.contact.email });
               )}
             </label>
             {f.hint && (
-              <p id={`${fieldId(f)}-hint`} class="mt-1 text-sm text-muted">
+              <p id={`${fieldId(f)}-hint`} class="mt-0.5 text-sm text-muted">
                 {f.hint}
               </p>
             )}
@@ -97,11 +98,11 @@ const notConnected = fill(ui.forms.notConnected, { email: site.contact.email });
 
       {
         consent && (
-          <label class="flex items-start gap-3 text-sm text-muted">
-            <input type="checkbox" name="consent" required class="mt-0.5 size-5 shrink-0 accent-(--color-accent)" />
+          <label class="flex items-start gap-3 text-sm">
+            <input type="checkbox" name="consent" required class="mt-0.5 size-5 shrink-0 accent-[#245edb]" />
             <span>
               {consent.text}{' '}
-              <a href={consent.href} class="text-text underline underline-offset-4 hover:text-accent">
+              <a href={consent.href}>
                 {consent.linkLabel}
               </a>
             </span>
@@ -111,13 +112,14 @@ const notConnected = fill(ui.forms.notConnected, { email: site.contact.email });
 
       <button
         type="submit"
-        class="inline-flex min-h-11 w-full items-center justify-center rounded-button bg-accent px-6 py-3 font-semibold text-accent-contrast transition hover:brightness-110 disabled:opacity-60 sm:w-auto"
+        class="btn btn-primary w-full px-6 sm:w-auto"
       >
         {submitLabel}
       </button>
 
-      <div data-form-status role="status" class="rounded-card border border-border bg-bg p-4 empty:hidden"></div>
+      <div data-form-status role="status" class="balloon p-4 text-sm empty:hidden"></div>
     </form>
+    </Window>
   </div>
 </section>
 

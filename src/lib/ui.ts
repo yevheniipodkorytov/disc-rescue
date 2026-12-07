@@ -37,6 +37,10 @@ export const uiSchema = z.object({
     filterLegend: text(),
     filterAll: text(),
     choosePlaceholder: text(),
+    /** {count} */
+    countOne: text(),
+    /** {count} */
+    countMany: text(),
     basket: text(),
     basketEmpty: text(),
     /** {title}, {platform} */

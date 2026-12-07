@@ -27,6 +27,8 @@
     "choosePlaceholder": "Choose a game…",
     "basket": "Your pick",
     "basketEmpty": "Your pick: none yet",
-    "basketFilled": "Your pick: {title} ({platform})"
+    "basketFilled": "Your pick: {title} ({platform})",
+    "countOne": "{count} disc on the shelf",
+    "countMany": "{count} discs on the shelf"
   }
 }

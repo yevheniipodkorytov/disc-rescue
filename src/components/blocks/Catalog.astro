@@ -1,7 +1,9 @@
 ---
 import type { Catalog } from '../../content/schemas';
 import { getGames } from '../../lib/games';
+import { fill } from '../../lib/schema';
 import { ui } from '../../lib/ui';
+import Window from '../ui/Window.astro';
 import GameCard from './GameCard.astro';
 
 type Props = Catalog;
@@ -15,39 +17,34 @@ const filters = [
 ];
 ---
 
-<section class="section pt-8">
+<section class="section">
   <div class="catalog container-site">
     {
       games.length === 0 ? (
-        <p class="rounded-card border border-border bg-surface p-8 text-center text-muted">{emptyText}</p>
+        <Window title={ui.games.filterAll} variant="dialog" controls="close">
+          <p class="text-center text-muted">{emptyText}</p>
+        </Window>
       ) : (
-        <>
+        <Window title={fill(games.length === 1 ? ui.games.countOne : ui.games.countMany, { count: String(games.length) })} variant="dialog" bodyClass="p-3 sm:p-4">
           {platforms.length > 1 && (
-            <fieldset class="mb-8 flex flex-wrap gap-2">
+            <fieldset class="flex flex-wrap gap-0.5 border-b border-[#919b9c] px-1">
               <legend class="sr-only">{ui.games.filterLegend}</legend>
               {filters.map((f, i) => (
-                <label class="cursor-pointer rounded-button border border-border px-4 py-2 text-sm font-semibold text-muted transition hover:text-text has-checked:border-accent has-checked:bg-accent has-checked:text-accent-contrast has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
-                  <input
-                    type="radio"
-                    name="platform"
-                    value={f.value}
-                    class="sr-only"
-                    checked={i === 0}
-                    data-filter={f.value}
-                  />
+                <label class="tab">
+                  <input type="radio" name="platform" value={f.value} class="sr-only" checked={i === 0} data-filter={f.value} />
                   {f.label}
                 </label>
               ))}
             </fieldset>
           )}
-          <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="grid grid-cols-2 gap-3 border border-t-0 border-[#919b9c] bg-white p-3 sm:gap-4 sm:p-4 md:grid-cols-3 lg:grid-cols-4">
             {games.map((game) => (
-              <li data-platform={game.data.platform}>
+              <li class="flex" data-platform={game.data.platform}>
                 <GameCard game={game} headingLevel="h2" />
               </li>
             ))}
           </ul>
-        </>
+        </Window>
       )
     }
   </div>

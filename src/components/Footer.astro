@@ -1,49 +1,46 @@
 ---
+/** Site footer, styled as a window status bar. */
 import { site, telHref } from '../lib/site';
 import { ui } from '../lib/ui';
 
 const year = new Date().getFullYear();
+const cell = 'border border-t-[#aca899] border-l-[#aca899] border-r-white border-b-white px-3 py-2';
 ---
 
-<footer class="mt-auto border-t border-border bg-surface">
-  <div class="container-site grid gap-8 py-10 sm:grid-cols-3">
-    <div>
-      <p class="font-display text-lg font-bold">{site.name}</p>
-      <p class="mt-2 text-sm text-muted">{site.tagline}</p>
-    </div>
+<footer class="mt-auto pt-8">
+  <div class="border-t-2 border-[#d8d2bd] bg-surface-2 text-sm">
+    <div class="container-site grid gap-2 py-3 sm:grid-cols-3">
+      <div class={cell}>
+        <p class="font-display font-bold">{site.name}</p>
+        <p class="mt-1 text-muted">{site.tagline}</p>
+      </div>
 
-    <nav aria-label={ui.accessibility.footerNav}>
-      <ul class="space-y-2 text-sm">
+      <nav aria-label={ui.accessibility.footerNav} class={cell}>
+        <ul class="space-y-1">
+          {
+            [...site.nav, ...site.footerLinks].map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <address class:list={[cell, 'space-y-1 not-italic']}>
+        <p>
+          <a href={`mailto:${site.contact.email}`} class="break-all">{site.contact.email}</a>
+        </p>
         {
-          [...site.nav, ...site.footerLinks].map((item) => (
-            <li>
-              <a href={item.href} class="text-muted hover:text-text">
-                {item.label}
-              </a>
-            </li>
-          ))
+          site.contact.phone && (
+            <p>
+              <a href={telHref(site.contact.phone)}>{site.contact.phone}</a>
+            </p>
+          )
         }
-      </ul>
-    </nav>
-
-    <address class="space-y-2 text-sm not-italic">
-      <p>
-        <a href={`mailto:${site.contact.email}`} class="text-muted hover:text-text">{site.contact.email}</a>
-      </p>
-      {
-        site.contact.phone && (
-          <p>
-            <a href={telHref(site.contact.phone)} class="text-muted hover:text-text">
-              {site.contact.phone}
-            </a>
-          </p>
-        )
-      }
-      {site.contact.city && <p class="text-muted">{site.contact.city}</p>}
-    </address>
-  </div>
-
-  <div class="border-t border-border">
-    <p class="container-site py-4 text-xs text-muted">© {year} {site.name}</p>
+        {site.contact.city && <p class="text-muted">{site.contact.city}</p>}
+      </address>
+    </div>
+    <p class="container-site pb-3 text-xs text-muted">© {year} {site.name}</p>
   </div>
 </footer>

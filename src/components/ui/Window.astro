@@ -1,0 +1,54 @@
+---
+/**
+ * A desktop-style window: title bar + body. The title bar is decoration
+ * (its text is aria-hidden when the body repeats it as a real heading).
+ */
+interface Props {
+  title: string;
+  /** "content" = white body (reading), "dialog" = beige body (forms, banners). */
+  variant?: 'content' | 'dialog';
+  /** Grey title bar, e.g. for items that aren't available. */
+  inactive?: boolean;
+  /** Hide the title text from screen readers (when it duplicates a heading). */
+  decorativeTitle?: boolean;
+  /** Show minimize/maximize buttons as well as close. */
+  controls?: 'all' | 'close' | 'none';
+  class?: string;
+  bodyClass?: string;
+  icon?: string;
+}
+
+const {
+  title,
+  variant = 'content',
+  inactive = false,
+  decorativeTitle = true,
+  controls = 'all',
+  class: className,
+  bodyClass,
+  icon,
+} = Astro.props;
+---
+
+<div class:list={['window flex flex-col', variant === 'dialog' && 'window-dialog', className]}>
+  <div class:list={['window-title', inactive && 'window-title-inactive']}>
+    {icon && <img src={icon} alt="" width="16" height="16" class="size-4 shrink-0" />}
+    <span class="min-w-0 flex-1 truncate" aria-hidden={decorativeTitle ? 'true' : undefined}>{title}</span>
+    {
+      controls !== 'none' && (
+        <span class="flex gap-0.5" aria-hidden="true">
+          {controls === 'all' && (
+            <>
+              <span class="window-control">_</span>
+              <span class="window-control">□</span>
+            </>
+          )}
+          <span class="window-control window-control-close">✕</span>
+        </span>
+      )
+    }
+  </div>
+  <div class:list={['flex-1', bodyClass ?? 'p-5 sm:p-6']}>
+    <slot />
+  </div>
+</div>

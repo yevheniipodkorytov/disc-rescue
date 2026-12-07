@@ -1,24 +1,33 @@
 ---
 import type { Intro } from '../../content/schemas';
+import { site } from '../../lib/site';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import Window from '../ui/Window.astro';
 
-type Props = Intro;
-const { heading, lead, actions = [] } = Astro.props;
+type Props = Intro & {
+  /** Beige dialog look, e.g. for error pages. */
+  variant?: 'content' | 'dialog';
+};
+const { heading, lead, actions = [], variant = 'content' } = Astro.props;
 ---
 
-<section class="container-site pt-12 pb-4 sm:pt-16">
-  <SectionHeading as="h1" heading={heading} lead={lead} />
-  {
-    actions.length > 0 && (
-      <div class="mt-8 mb-12 flex flex-wrap gap-3">
-        {actions.map((a) => (
-          <Button href={a.href} variant={a.variant}>
-            {a.label}
-          </Button>
-        ))}
-      </div>
-    )
-  }
-  <slot />
+<section class="section pt-6 sm:pt-10">
+  <div class="container-site">
+    <Window title={`${site.name} — ${heading}`} variant={variant}>
+      <SectionHeading as="h1" heading={heading} lead={lead} />
+      {
+        actions.length > 0 && (
+          <div class="mt-6 flex flex-wrap gap-3">
+            {actions.map((a) => (
+              <Button href={a.href} variant={a.variant}>
+                {a.label}
+              </Button>
+            ))}
+          </div>
+        )
+      }
+      <slot />
+    </Window>
+  </div>
 </section>

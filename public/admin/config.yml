@@ -367,6 +367,8 @@ collections:
               - { name: filterLegend, label: Filter label (for screen readers), widget: string }
               - { name: filterAll, label: '"All" filter button', widget: string }
               - { name: choosePlaceholder, label: Empty game dropdown text, widget: string }
+              - { name: countOne, label: Shelf title (1 game), widget: string, hint: '{count} is replaced with the number.' }
+              - { name: countMany, label: Shelf title (several games), widget: string, hint: '{count} is replaced with the number.' }
               - { name: basket, label: Basket button, widget: string }
               - { name: basketEmpty, label: Basket (screen readers, empty), widget: string }
               - { name: basketFilled, label: Basket (screen readers, with a game), widget: string, hint: '{title} and {platform} are filled in.' }
