@@ -1,0 +1,27 @@
+---
+/** "Pick this game" button. Works without JS (link to the request page); GameCard's script adds the basket behavior. */
+import type { Game } from '../../lib/games';
+import { ui } from '../../lib/ui';
+
+interface Props {
+  game: Game;
+  class?: string;
+}
+const { game, class: className } = Astro.props;
+const { title, platform } = game.data;
+---
+
+<a
+  href={`/request/?game=${game.id}`}
+  data-pick
+  data-id={game.id}
+  data-title={title}
+  data-platform={platform}
+  data-state="idle"
+  class:list={[
+    'btn btn-primary w-full px-2 text-sm data-[state=picked]:border-[#1d4fb4] data-[state=picked]:bg-[#245edb] data-[state=picked]:bg-none data-[state=swap]:btn-swap',
+    className,
+  ]}
+>
+  <span data-pick-label>{ui.games.pick}</span>
+</a>

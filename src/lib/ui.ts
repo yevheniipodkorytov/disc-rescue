@@ -41,6 +41,14 @@ export const uiSchema = z.object({
     countOne: text(),
     /** {count} */
     countMany: text(),
+    details: text(),
+    close: text(),
+    /** {n} */
+    photo: text(),
+    labelPlatform: text(),
+    labelCondition: text(),
+    labelGenre: text(),
+    labelAge: text(),
     basket: text(),
     basketEmpty: text(),
     /** {title}, {platform} */

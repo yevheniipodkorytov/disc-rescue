@@ -34,6 +34,8 @@ export const heroSchema = (image: ImageFn) =>
     heading: text(),
     lead: optionalText(),
     actions: z.array(actionSchema).default([]),
+    /** Short labels shown next to the disc when there is no image (e.g. platforms). */
+    labels: z.array(z.string()).default([]),
     image: optional(z.object({ src: image(), alt: z.string().default('') })),
   });
 

@@ -127,6 +127,7 @@ collections:
               - { name: eyebrow, label: Small line above the heading, widget: string, required: false }
               - { name: heading, label: Heading, widget: string }
               - { name: lead, label: Intro text, widget: text, required: false }
+              - { name: labels, label: Labels next to the disc, widget: list, hint: 'Shown only when no image is set.', required: false }
               - &actions
                 name: actions
                 label: Buttons
@@ -369,6 +370,13 @@ collections:
               - { name: choosePlaceholder, label: Empty game dropdown text, widget: string }
               - { name: countOne, label: Shelf title (1 game), widget: string, hint: '{count} is replaced with the number.' }
               - { name: countMany, label: Shelf title (several games), widget: string, hint: '{count} is replaced with the number.' }
+              - { name: details, label: '"Details" link (screen readers)', widget: string }
+              - { name: close, label: Close button (screen readers), widget: string }
+              - { name: photo, label: Photo thumbnail label, widget: string, hint: '{n} is replaced with the photo number.' }
+              - { name: labelPlatform, label: Detail window label "Platform", widget: string }
+              - { name: labelCondition, label: Detail window label "Condition", widget: string }
+              - { name: labelGenre, label: Detail window label "Genre", widget: string }
+              - { name: labelAge, label: Detail window label "Age rating", widget: string }
               - { name: basket, label: Basket button, widget: string }
               - { name: basketEmpty, label: Basket (screen readers, empty), widget: string }
               - { name: basketFilled, label: Basket (screen readers, with a game), widget: string, hint: '{title} and {platform} are filled in.' }

@@ -263,3 +263,11 @@
   color: #fff;
   box-shadow: inset 1px 0 0 #1fa9f5;
 }
+
+/* Real (clickable) title-bar buttons get hover/press feedback. */
+button.window-control:hover {
+  filter: brightness(1.15);
+}
+button.window-control:active {
+  filter: brightness(0.9);
+}

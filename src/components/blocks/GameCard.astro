@@ -4,6 +4,8 @@ import { render } from 'astro:content';
 import type { Game } from '../../lib/games';
 import { ui } from '../../lib/ui';
 import DiscArt from '../ui/DiscArt.astro';
+import GameDetail from './GameDetail.astro';
+import PickButton from './PickButton.astro';
 
 interface Props {
   game: Game;
@@ -16,6 +18,7 @@ const { title, platform, condition, status, pegi, genre, photos } = game.data;
 const cover = photos[0];
 const { Content } = await render(game);
 const available = status === 'available';
+const detailHref = `#game-${game.id}`;
 ---
 
 <article
@@ -24,10 +27,10 @@ const available = status === 'available';
 >
   <div class:list={['window-title text-xs sm:text-sm', !available && 'window-title-inactive']}>
     <span class="min-w-0 flex-1 truncate">{platform} · {condition}</span>
-    <span class="window-control window-control-close">✕</span>
   </div>
 
-  <div class="relative aspect-[4/5] border-b border-border bg-surface-2">
+  <!-- Photo opens the detail window too (mouse/touch only; the title link is the keyboard/screen-reader route). -->
+  <a href={detailHref} data-open-game tabindex="-1" aria-hidden="true" class="group relative block aspect-[4/5] overflow-hidden border-b border-border bg-surface-2">
     {
       cover ? (
         <Image
@@ -35,7 +38,7 @@ const available = status === 'available';
           alt={cover.alt ?? title}
           widths={[240, 360, 480]}
           sizes="(min-width: 64rem) 15rem, (min-width: 48rem) 30vw, 46vw"
-          class="size-full object-cover"
+          class="size-full object-cover transition duration-200 group-hover:scale-[1.03]"
         />
       ) : (
         <div class="flex size-full items-center justify-center">
@@ -50,10 +53,14 @@ const available = status === 'available';
         </span>
       )
     }
-  </div>
+  </a>
 
   <div class="flex flex-1 flex-col p-3">
-    <Heading class="font-display text-base leading-snug font-bold text-balance text-[#0b3a91]">{title}</Heading>
+    <Heading class="font-display text-base leading-snug font-bold text-balance">
+      <a href={detailHref} data-open-game class="text-[#0b3a91] no-underline hover:underline">
+        {title}<span class="sr-only"> — {ui.games.details}</span>
+      </a>
+    </Heading>
     <ul class="mt-1 flex flex-wrap gap-x-2 text-xs text-muted">
       {genre && <li>{genre}</li>}
       {pegi && <li>PEGI {pegi}</li>}
@@ -66,17 +73,7 @@ const available = status === 'available';
     <div class="mt-auto pt-3">
       {
         available ? (
-          <a
-            href={`/request/?game=${game.id}`}
-            data-pick
-            data-id={game.id}
-            data-title={title}
-            data-platform={platform}
-            data-state="idle"
-            class="btn btn-primary w-full px-2 text-sm data-[state=picked]:bg-none data-[state=picked]:bg-[#245edb] data-[state=picked]:border-[#1d4fb4] data-[state=swap]:btn-swap"
-          >
-            <span data-pick-label>{ui.games.pick}</span>
-          </a>
+          <PickButton game={game} />
         ) : (
           <p class="flex min-h-10 items-center justify-center text-center text-xs text-muted">
             {status === 'reserved' ? ui.games.reservedNote : ui.games.givenNote}
@@ -86,6 +83,8 @@ const available = status === 'available';
     </div>
   </div>
 </article>
+
+<GameDetail game={game} />
 
 <script>
   import { BASKET_EVENT, getPicked, setPicked, type Picked } from '../../lib/basket';
@@ -115,8 +114,9 @@ const available = status === 'available';
       el.setAttribute('role', 'status');
       el.className =
         'balloon fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 z-50 ml-auto max-w-sm p-4 text-sm sm:left-auto';
-      document.body.append(el);
     }
+    // An open detail window sits in the browser's top layer; put the balloon inside it so it stays visible.
+    (document.querySelector('dialog[open]') ?? document.body).append(el);
     el.innerHTML = '';
     const text = document.createElement('p');
     text.textContent = message;
@@ -146,6 +146,50 @@ const available = status === 'available';
       current ? fill(t.swapped, { old: current.title, new: pick.title }) : fill(t.added, { title: pick.title }),
     );
   });
+
+  // ── Detail windows ───────────────────────────────
+  const dialogFor = (hash: string) => {
+    const el = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    return el instanceof HTMLDialogElement && el.matches('[data-game-dialog]') ? el : null;
+  };
+
+  function openDialog(dialog: HTMLDialogElement) {
+    if (!dialog.open) dialog.showModal();
+    history.replaceState(null, '', `#${dialog.id}`);
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    const opener = target?.closest<HTMLAnchorElement>('[data-open-game]');
+    if (opener) {
+      const dialog = dialogFor(opener.hash);
+      if (dialog) {
+        e.preventDefault();
+        openDialog(dialog);
+      }
+      return;
+    }
+    // Click on the dimmed backdrop (outside the window) closes.
+    if (target instanceof HTMLDialogElement && target.matches('[data-game-dialog]')) target.close();
+    // Photo thumbnails.
+    const thumb = target?.closest<HTMLButtonElement>('[data-thumb]');
+    if (thumb) {
+      const gallery = thumb.closest('[data-gallery]');
+      const n = thumb.dataset.thumb;
+      gallery?.querySelectorAll<HTMLElement>('[data-photo]').forEach((img) => (img.hidden = img.dataset.photo !== n));
+      gallery?.querySelectorAll('[data-thumb]').forEach((b) => b.setAttribute('aria-pressed', String(b === thumb)));
+    }
+  });
+
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-game-dialog]')) {
+    dialog.addEventListener('close', () => {
+      if (location.hash === `#${dialog.id}`) history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
+
+  // Shared link like /games/#game-elden-ring opens that game right away.
+  const linked = dialogFor(location.hash);
+  if (linked) openDialog(linked);
 
   window.addEventListener(BASKET_EVENT, (e) => sync((e as CustomEvent<Picked | null>).detail));
   sync(getPicked());

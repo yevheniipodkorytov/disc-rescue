@@ -21,7 +21,7 @@ const filters = [
   <div class="catalog container-site">
     {
       games.length === 0 ? (
-        <Window title={ui.games.filterAll} variant="dialog" controls="close">
+        <Window title={ui.games.filterAll} variant="dialog">
           <p class="text-center text-muted">{emptyText}</p>
         </Window>
       ) : (
