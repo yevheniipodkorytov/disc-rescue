@@ -1,7 +1,7 @@
 ---
 title: Diablo 4
 platform: PS4
-condition: Well loved
+condition: Like new
 status: available
 pegi: '18'
 genre: Role-playing (RPG)
