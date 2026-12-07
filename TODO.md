@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] Decide public contact email for the site (replace `hello@example.com` in `src/content/site.json`)
+- [x] Public contact email: discrescue.sthlm@gmail.com
 - [ ] Add sitemap (`@astrojs/sitemap`) — step 5
 - [ ] Wire up the game request form to a Cloudflare Worker endpoint — step 6
 - [x] Set the real production URL in `src/config.ts` after first deploy
