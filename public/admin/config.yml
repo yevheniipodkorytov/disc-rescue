@@ -368,8 +368,6 @@ collections:
               - { name: filterLegend, label: Filter label (for screen readers), widget: string }
               - { name: filterAll, label: '"All" filter button', widget: string }
               - { name: choosePlaceholder, label: Empty game dropdown text, widget: string }
-              - { name: countOne, label: Shelf title (1 game), widget: string, hint: '{count} is replaced with the number.' }
-              - { name: countMany, label: Shelf title (several games), widget: string, hint: '{count} is replaced with the number.' }
               - { name: details, label: '"Details" link (screen readers)', widget: string }
               - { name: close, label: Close button (screen readers), widget: string }
               - { name: photo, label: Photo thumbnail label, widget: string, hint: '{n} is replaced with the photo number.' }
