@@ -1,24 +1,17 @@
 @import "tailwindcss";
 @import "./theme.css";
-@import "./skin.css";
 
 @layer base {
   html {
-    background: var(--color-bg) var(--gradient-desktop) fixed;
+    background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.5;
     -webkit-text-size-adjust: 100%;
-    color-scheme: light;
-  }
-
-  a {
-    color: var(--color-link);
+    color-scheme: dark;
   }
 
   :focus-visible {
-    outline: 2px dotted #000;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 

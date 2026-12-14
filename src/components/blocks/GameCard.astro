@@ -22,15 +22,11 @@ const detailHref = `#game-${game.id}`;
 ---
 
 <article
-  class:list={['window flex w-full flex-col text-sm', !available && 'saturate-50']}
+  class:list={['flex w-full flex-col overflow-hidden rounded-card border border-border bg-surface', !available && 'opacity-70']}
   data-platform={platform}
 >
-  <div class:list={['window-title text-xs sm:text-sm', !available && 'window-title-inactive']}>
-    <span class="min-w-0 flex-1 truncate">{platform} · {condition}</span>
-  </div>
-
-  <!-- Photo opens the detail window too (mouse/touch only; the title link is the keyboard/screen-reader route). -->
-  <a href={detailHref} data-open-game tabindex="-1" aria-hidden="true" class="group relative block aspect-[4/5] overflow-hidden border-b border-border bg-surface-2">
+  <!-- Photo opens the detail dialog too (mouse/touch only; the title link is the keyboard/screen-reader route). -->
+  <a href={detailHref} data-open-game tabindex="-1" aria-hidden="true" class="group relative block aspect-[4/5] overflow-hidden bg-surface-2">
     {
       cover ? (
         <Image
@@ -48,25 +44,29 @@ const detailHref = `#game-${game.id}`;
     }
     {
       !available && (
-        <span class="balloon absolute top-2 right-2 px-2 py-0.5 text-[0.7rem] font-bold">
+        <span class="absolute top-2 right-2 rounded-button bg-accent px-2.5 py-0.5 text-xs font-bold text-accent-contrast">
           {status === 'reserved' ? ui.games.statusReserved : ui.games.statusGiven}
         </span>
       )
     }
+    <span class="absolute top-2 left-2 rounded-button bg-bg/85 px-2.5 py-0.5 text-xs font-bold tracking-wide backdrop-blur">
+      {platform}
+    </span>
   </a>
 
   <div class="flex flex-1 flex-col p-3">
-    <Heading class="font-display text-base leading-snug font-bold text-balance">
-      <a href={detailHref} data-open-game class="text-[#0b3a91] no-underline hover:underline">
+    <Heading class="font-display text-base leading-snug font-semibold text-balance">
+      <a href={detailHref} data-open-game class="hover:text-accent">
         {title}<span class="sr-only"> — {ui.games.details}</span>
       </a>
     </Heading>
     <ul class="mt-1 flex flex-wrap gap-x-2 text-xs text-muted">
+      <li>{condition}</li>
       {genre && <li>{genre}</li>}
       {pegi && <li>PEGI {pegi}</li>}
     </ul>
     <!-- Always exactly 3 lines tall, so every card in a row lines up. -->
-    <div class="mt-2 line-clamp-3 h-[4.5em] text-xs leading-normal text-pretty text-muted [&_a]:text-inherit [&_a]:no-underline [&_p+p]:mt-1">
+    <div class="mt-2 line-clamp-3 h-[4.5em] text-xs leading-normal text-pretty text-muted [&_p+p]:mt-1">
       <Content />
     </div>
 
@@ -113,9 +113,9 @@ const detailHref = `#game-${game.id}`;
       el.id = 'pick-toast';
       el.setAttribute('role', 'status');
       el.className =
-        'balloon fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 z-50 ml-auto max-w-sm p-4 text-sm sm:left-auto';
+        'fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 z-50 ml-auto max-w-sm rounded-card border border-border bg-surface-2 p-4 text-sm shadow-xl sm:left-auto';
     }
-    // An open detail window sits in the browser's top layer; put the balloon inside it so it stays visible.
+    // An open detail window sits in the browser's top layer; put the message inside it so it stays visible.
     (document.querySelector('dialog[open]') ?? document.body).append(el);
     el.innerHTML = '';
     const text = document.createElement('p');
