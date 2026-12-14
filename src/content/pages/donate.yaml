@@ -1,47 +1,47 @@
 seo:
   title: Donate a disc
-  description: Have PlayStation discs you don't play anymore? Donate them to Disc Rescue and give them a new player.
+  description: Have PlayStation, Xbox or Nintendo Switch games you don't play anymore? Donate them to Disc Rescue and give them a new player.
 
 intro:
   heading: Donate a disc
-  lead: Got games collecting dust? Give them a new home. Every disc you donate goes to someone who'll play it, for free.
+  actions:
+    - label: See the shelf
+      href: /games/
+      variant: secondary
+  lead: Got games collecting dust? Give them a new home. Every disc you donate goes on the shelf for someone who'll play it. Want a game in return? Pick one from the shelf instead and offer yours there.
+
+steps:
+  heading: How to donate
+  items:
+    - title: Take a photo
+      text: Open the box and take a photo with the disc or cartridge inside.
+    - title: Send me an email
+      text: Attach the photo and write the game's name and platform.
+    - title: Hand it over
+      text: I'll reply to arrange a handover in Stockholm.
+
+email:
+  heading: Ready? Email me your disc
+  text: The button opens your email app with a short template. Fill it in and don't forget to attach the photo.
+  buttonLabel: Write an email
+  addressLabel: "Or write to:"
+  subject: I want to donate a disc
+  body: |-
+    Hi!
+
+    I'd like to donate a disc.
+
+    Game:
+    Platform (PlayStation, Xbox or Switch, and which model):
+
+    I've attached a photo of the open box with the game inside.
 
 info:
   heading: What I'm looking for
   paragraphs:
-    - PS4 and PS5 game discs, in any condition, as long as they still play. Cases and manuals are a bonus but not a must.
-    - Tell me what you have below, and I'll get back to you to arrange a handover in Stockholm.
+    - Physical games for PS4, PS5, Xbox One, Xbox Series X, Switch and Switch 2, in any condition, as long as they still play. They must be on a disc or cartridge, not a download code.
   highlights:
-    - title: PS4 & PS5 games
+    - title: PlayStation, Xbox & Switch
       text: Any genre, any age. If it plays, it has a future.
-    - title: Always free to the next player
-      text: Donated discs are never sold. They're passed on, one at a time.
-
-form:
-  formId: donate
-  heading: Tell me about your discs
-  submitLabel: Send
-  successMessage: Thank you! I'll get back to you soon to arrange the handover.
-  fields:
-    - name: name
-      label: Your name
-      required: true
-      autocomplete: name
-    - name: email
-      label: Email
-      type: email
-      required: true
-      autocomplete: email
-    - name: phone
-      label: Phone
-      type: tel
-      autocomplete: tel
-    - name: games
-      label: Which games?
-      type: textarea
-      required: true
-      placeholder: E.g. "Horizon Forbidden West (PS5), FIFA 21 (PS4)"
-  consent:
-    text: I agree that my details are used to arrange the donation.
-    linkLabel: Privacy notice
-    href: /privacy/
+    - title: Never sold
+      text: Donated discs go on the shelf and are swapped one for one.

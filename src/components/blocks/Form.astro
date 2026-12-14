@@ -1,5 +1,6 @@
 ---
 import type { Form, FormField } from '../../content/schemas';
+import { config } from '../../config';
 import { getAvailableGames } from '../../lib/games';
 import { site } from '../../lib/site';
 import { fill } from '../../lib/schema';
@@ -7,7 +8,10 @@ import { ui } from '../../lib/ui';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 type Props = Form;
-const { formId, heading, lead, endpoint, fields, submitLabel, successMessage, consent } = Astro.props;
+const { formId, heading, lead, fields, submitLabel, successMessage, consent } = Astro.props;
+
+const { accessKey } = config.forms;
+const endpoint = accessKey ? config.forms.endpoint : undefined;
 
 const needsGames = fields.some((f) => f.type === 'game');
 const games = needsGames ? await getAvailableGames() : [];
@@ -25,13 +29,15 @@ const notConnected = fill(ui.forms.notConnected, { email: site.contact.email });
     <form
       class:list={['max-w-xl space-y-5 rounded-card border border-border bg-surface p-6 sm:p-8', heading && 'mt-8']}
       method="post"
-      action={endpoint ?? undefined}
+      action={endpoint}
       data-site-form
       data-endpoint={endpoint ?? ''}
       data-success={successMessage}
       data-not-connected={notConnected}
     >
-      <input type="hidden" name="form" value={formId} />
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="from_name" value={site.name} />
+      <input type="hidden" name="subject" value={`${site.name}: ${submitLabel}`} />
 
       {
         fields.map((f) => (
@@ -155,16 +161,27 @@ const notConnected = fill(ui.forms.notConnected, { email: site.contact.email });
         return;
       }
 
+      const data = new FormData(form);
+      // Send a readable game name ("Elden Ring (PS4)") instead of its id, also in the subject line.
+      const game = select?.value ? select.selectedOptions[0]?.textContent?.trim() : undefined;
+      if (select && game) {
+        data.set(select.name, game);
+        data.set('subject', `${data.get('subject')} – ${game}`);
+      }
+
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (button) button.disabled = true;
       status.textContent = t.sending;
       try {
-        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form) });
-        if (!res.ok) throw new Error(String(res.status));
+        const res = await fetch(endpoint, { method: 'POST', body: data });
+        const result = await res.json().catch(() => null);
+        // Only thank the visitor when the service confirms it accepted the message.
+        if (!res.ok || result?.success !== true) throw new Error(`${res.status} ${JSON.stringify(result)}`);
         form.reset();
         if (select) setPicked(null);
         status.textContent = form.dataset.success ?? '';
-      } catch {
+      } catch (err) {
+        console.error('Form not sent:', err);
         status.textContent = t.error;
       } finally {
         if (button) button.disabled = false;

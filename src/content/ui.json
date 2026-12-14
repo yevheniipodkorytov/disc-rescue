@@ -13,11 +13,11 @@
   },
   "games": {
     "pick": "Pick this game",
-    "swap": "Swap for this game",
+    "swap": "Pick this one instead",
     "picked": "In your basket. Continue →",
     "continue": "Continue to request →",
     "added": "{title} is in your basket. One game at a time.",
-    "swapped": "Swapped {old} for {new}. One game at a time.",
+    "swapped": "Changed your pick from {old} to {new}. One game at a time.",
     "statusReserved": "Reserved",
     "statusGiven": "Rescued",
     "reservedNote": "Someone is picking this one up.",

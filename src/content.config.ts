@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 import {
   catalogSchema,
   ctaSchema,
+  emailCtaSchema,
   formSchema,
   gamesPreviewSchema,
   heroSchema,
@@ -12,6 +13,7 @@ import {
   seoSchema,
   stepsSchema,
 } from './content/schemas';
+import { PLATFORMS } from './lib/platforms';
 import { optional, optionalText } from './lib/schema';
 
 /**
@@ -44,8 +46,9 @@ const request = page('request', () => ({
 
 const donate = page('donate', () => ({
   intro: introSchema,
+  steps: stepsSchema,
+  email: emailCtaSchema,
   info: proseSchema,
-  form: formSchema,
 }));
 
 const privacy = page('privacy', () => ({
@@ -70,7 +73,7 @@ const games = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string().trim().min(1),
-      platform: z.enum(['PS4', 'PS5']),
+      platform: z.enum(PLATFORMS),
       condition: z.enum(['Like new', 'Good', 'Well loved']),
       status: z.enum(['available', 'reserved', 'given']).default('available'),
       /** PEGI age rating. */
