@@ -4,13 +4,14 @@ seo:
 
 intro:
   heading: Privacy notice
-  lead: "Short version: I only use your details to hand over a disc, and I delete them afterwards."
+  lead: "Short version: I only use your details to arrange a swap or donation, and I delete them afterwards."
 
 sections:
   - heading: What I collect and why
     paragraphs:
-      - When you request or donate a game, you give me your name, email, phone number (if you add it), the game(s) and any message you write. I use this only to contact you and arrange the handover. The legal basis is your consent, which you give when you tick the box on the form.
-      - I don't sell or share your details with anyone, and I don't use them for marketing.
+      - When you request a game with the form, you give me your name, email, phone number, the game you want, the disc you're giving and any message you write. When you donate a game, you email me yourself, so I get your email address and whatever you write or attach. I use this only to contact you and arrange the handover. The legal basis is your consent, which you give when you tick the box on the form or choose to email me.
+      - The form is delivered by Web3Forms, a form service that handles the message on servers in the United States and forwards it to my Gmail inbox. If you'd rather not use it, email me directly instead.
+      - Apart from these services, I don't share your details with anyone. I never sell them or use them for marketing.
       - I delete your details within 3 months after the handover, or sooner if you ask.
   - heading: Cookies and your device
     paragraphs:

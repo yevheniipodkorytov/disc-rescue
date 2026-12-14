@@ -81,6 +81,20 @@ export const ctaSchema = z.object({
   actions: z.array(actionSchema).min(1),
 });
 
+/**
+ * "Write to me" box. The button opens the visitor's email app with the subject and
+ * body filled in; the address comes from the site's contact details.
+ */
+export const emailCtaSchema = z.object({
+  heading: text(),
+  text: optionalText(),
+  buttonLabel: text(),
+  /** Text before the visible address, for people without an email app. */
+  addressLabel: text(),
+  subject: text(),
+  body: optionalText(),
+});
+
 export const formFieldSchema = z.object({
   name: z.string().regex(/^[a-z][a-zA-Z0-9]*$/, 'Use camelCase field names'),
   label: text(),
@@ -92,12 +106,11 @@ export const formFieldSchema = z.object({
   hint: optionalText(),
 });
 
-/** Contact-style form. Empty `endpoint` = not connected yet (shows a notice instead of sending). */
+/** Contact-style form. Delivery is set up in src/config.ts (`forms`). */
 export const formSchema = z.object({
   formId: text(),
   heading: optionalText(),
   lead: optionalText(),
-  endpoint: optionalText(),
   fields: z.array(formFieldSchema).min(1),
   submitLabel: text().default('Send'),
   successMessage: text().default("Thanks! I'll get back to you soon."),
@@ -107,6 +120,7 @@ export const formSchema = z.object({
 export type Action = z.infer<typeof actionSchema>;
 export type Hero = z.infer<ReturnType<typeof heroSchema>>;
 export type Intro = z.infer<typeof introSchema>;
+export type EmailCta = z.infer<typeof emailCtaSchema>;
 export type Prose = z.infer<typeof proseSchema>;
 export type Steps = z.infer<typeof stepsSchema>;
 export type GamesPreview = z.infer<typeof gamesPreviewSchema>;

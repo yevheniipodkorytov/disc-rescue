@@ -61,7 +61,7 @@ collections:
       - name: platform
         label: Platform
         widget: select
-        options: [PS4, PS5]
+        options: [PS4, PS5, Xbox One, Xbox Series X, Switch, Switch 2]
       - name: condition
         label: Condition
         widget: select
@@ -224,13 +224,11 @@ collections:
         fields:
           - *seo
           - *intro
-          - &form
-            name: form
+          - name: form
             label: Form
             widget: object
             fields:
               - { name: formId, widget: hidden }
-              - { name: endpoint, widget: hidden, required: false }
               - { name: heading, label: Heading, widget: string, required: false }
               - { name: lead, label: Intro text, widget: text, required: false }
               - name: fields
@@ -264,6 +262,32 @@ collections:
         fields:
           - *seo
           - *intro
+          - name: steps
+            label: '"How to donate" steps'
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - name: items
+                label: Steps
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                summary: '{{title}}'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: email
+            label: '"Email me" box'
+            widget: object
+            hint: The email address itself is set in Settings → Site & contact.
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text, required: false }
+              - { name: buttonLabel, label: Button text, widget: string }
+              - { name: addressLabel, label: Text before the email address, widget: string }
+              - { name: subject, label: Email subject (filled in for the visitor), widget: string }
+              - { name: body, label: Email text (filled in for the visitor), widget: text, required: false }
           - name: info
             label: '"What I''m looking for" section'
             widget: object
@@ -271,7 +295,6 @@ collections:
               - { name: heading, label: Heading, widget: string }
               - *paragraphs
               - *highlights
-          - *form
 
       - name: privacy
         label: Privacy page

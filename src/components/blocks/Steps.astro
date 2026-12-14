@@ -9,7 +9,7 @@ const { heading, lead, items } = Astro.props;
 <section class="section">
   <div class="container-site">
     <SectionHeading heading={heading} lead={lead} />
-    <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <ol class:list={['mt-10 grid gap-6', items.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4']}>
       {
         items.map((step, i) => (
           <li class="rounded-card border border-border bg-surface p-6">

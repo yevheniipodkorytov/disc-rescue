@@ -1,6 +1,7 @@
 ---
 import type { Catalog } from '../../content/schemas';
 import { getGames } from '../../lib/games';
+import { PLATFORMS } from '../../lib/platforms';
 import { ui } from '../../lib/ui';
 import GameCard from './GameCard.astro';
 
@@ -8,11 +9,17 @@ type Props = Catalog;
 const { emptyText } = Astro.props;
 
 const games = await getGames();
-const platforms = [...new Set(games.map((g) => g.data.platform))].sort();
+// Only platforms that have games on the shelf get a filter button.
+const platforms = PLATFORMS.filter((p) => games.some((g) => g.data.platform === p));
 const filters = [
   { value: 'all', label: ui.games.filterAll },
   ...platforms.map((p) => ({ value: p, label: p })),
 ];
+
+// CSS-only platform filter (no JavaScript needed): one rule per platform.
+const filterCss = platforms
+  .map((p) => `.catalog:has([data-filter="${p}"]:checked) li[data-platform]:not([data-platform="${p}"]){display:none}`)
+  .join('\n');
 ---
 
 <section class="section pt-8">
@@ -53,10 +60,4 @@ const filters = [
   </div>
 </section>
 
-<style>
-  /* CSS-only platform filter: no JavaScript needed. */
-  .catalog:has([data-filter='PS4']:checked) li:not([data-platform='PS4']),
-  .catalog:has([data-filter='PS5']:checked) li:not([data-platform='PS5']) {
-    display: none;
-  }
-</style>
+<style is:inline set:html={filterCss} />

@@ -1,21 +1,26 @@
 seo:
   title: Your pick
-  description: Request your free game disc from Disc Rescue.
+  description: Swap one of your game discs for one from Disc Rescue.
 
 intro:
   heading: Your pick
-  lead: Almost there. Leave your details and I'll get in touch to arrange a pickup in Stockholm.
+  lead: Almost there. Tell me which game you'll give in return, and I'll get in touch to arrange the swap in Stockholm.
 
 form:
   formId: request
-  submitLabel: Request this game
-  successMessage: Thanks! Your request is in. I'll contact you soon to arrange the pickup.
+  submitLabel: Request this swap
+  successMessage: Thanks! Your request is in. I'll contact you soon to arrange the swap.
   fields:
     - name: game
-      label: Game
+      label: The game you want
       type: game
       required: true
-      hint: One game per person at a time.
+      hint: One game at a time.
+    - name: offer
+      label: The game you'll give
+      required: true
+      hint: A PlayStation, Xbox or Nintendo Switch game that still plays. Write the name and platform.
+      placeholder: E.g. Horizon Forbidden West (PS5)
     - name: name
       label: Your name
       required: true
@@ -33,8 +38,8 @@ form:
     - name: message
       label: Anything I should know?
       type: textarea
-      placeholder: E.g. when and where suits you for pickup.
+      placeholder: E.g. when and where suits you to meet.
   consent:
-    text: I agree that my details are used to arrange the pickup.
+    text: I agree that my details are used to arrange the swap, and sent to me through Web3Forms.
     linkLabel: Privacy notice
     href: /privacy/
