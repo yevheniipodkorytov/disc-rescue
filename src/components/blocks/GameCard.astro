@@ -22,7 +22,7 @@ const detailHref = `#game-${game.id}`;
 ---
 
 <article
-  class:list={['flex w-full flex-col overflow-hidden rounded-card border border-border bg-surface', !available && 'opacity-70']}
+  class:list={['flex w-full flex-col overflow-hidden rounded-card border border-border bg-surface', !available && '[&_img]:opacity-50 [&_img]:grayscale']}
   data-platform={platform}
 >
   <!-- Photo opens the detail dialog too (mouse/touch only; the title link is the keyboard/screen-reader route). -->
