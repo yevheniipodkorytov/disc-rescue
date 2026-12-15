@@ -3,7 +3,7 @@
   "tagline": "Give a game, take a game.",
   "description": "Disc Rescue is a one-for-one swap shelf for physical PlayStation, Xbox and Nintendo Switch games in Stockholm. Give a game, take a game, and help keep physical media alive.",
   "logo": "/favicon.svg",
-  "ogImage": "",
+  "ogImage": "/og.png",
   "nav": [
     { "label": "Home", "href": "/" },
     { "label": "Games", "href": "/games/" },
