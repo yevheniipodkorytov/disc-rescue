@@ -1,7 +1,7 @@
 # TODO
 
 - [x] Public contact email: discrescue.sthlm@gmail.com
-- [ ] Add sitemap (`@astrojs/sitemap`) — step 5
+- [x] Sitemap + robots.txt (own endpoints in `src/pages/`, no package)
 - [x] Connect the request form (Web3Forms key in `src/config.ts`, named in the privacy notice)
 - [x] Donations by email (photo + game name + platform), no form
 - [x] Set the real production URL in `src/config.ts` after first deploy
